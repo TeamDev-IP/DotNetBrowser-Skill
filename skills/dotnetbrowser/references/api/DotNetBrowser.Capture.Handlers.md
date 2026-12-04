@@ -77,7 +77,8 @@ public Sources Sources { get; }
 
 #### <a id="DotNetBrowser_Capture_Handlers_StartSessionParameters_Url"></a> Url
 
-Gets the URL of the currently loaded web page.
+Gets the origin of the frame that requests the content capture, such as
+<code>https://example.com/</code>.
 
 ```csharp
 public string Url { get; }
@@ -86,6 +87,11 @@ public string Url { get; }
 ##### Property Value
 
  [string](https://learn.microsoft.com/dotnet/api/system.string)
+
+##### Remarks
+
+For a request from an iframe, this is the origin of the iframe. To get the URL of
+the loaded web page, use <xref href="DotNetBrowser.Browser.IBrowser.Url" data-throw-if-not-resolved="false"></xref>.
 
 ## <a id="DotNetBrowser_Capture_Handlers_StartSessionResponse"></a> Class StartSessionResponse
 

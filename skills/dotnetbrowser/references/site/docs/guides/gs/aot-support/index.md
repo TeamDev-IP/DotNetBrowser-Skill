@@ -145,15 +145,15 @@ In this release, trimming and Native AOT are supported only by the Avalonia UI i
 **JS reflection-based convenience overloads.** Some `IJsObject` interop helpers use reflection internally.
 These paths are annotated and safe to call, but if you use `dynamic`-typed JS results heavily, verify the behavior in your specific AOT use case.
 
-**Calling .NET from JavaScript.** It is necessary to add the `[DynamicDependency(DynamicallyAccessedMemberTypes.All, typeof(MyObject))]` attribute to ensure that the injected object is preserved during trimming.
-Without this attribute, the object may be removed by the trimmer and will not be available at runtime.
+**Calling .NET from JavaScript.** The trimmer removes the members that only JavaScript uses, so the injected object needs the `[DynamicDependency(DynamicallyAccessedMemberTypes.All, typeof(MyObject))]` attribute.
+Put it on a method that the app calls, such as the method that injects the object.
+On a method that only JavaScript calls, the attribute has no effect, because the trimmer removes that method too.
 Here is a code sample:
 
 
 **C#**
 ```csharp
 public class MyObject {
-    [DynamicDependency(DynamicallyAccessedMemberTypes.All, typeof(MyObject))]
     public string SayHelloTo(string firstName) {
         return "Hello " + firstName + "!";
     }
@@ -163,7 +163,6 @@ public class MyObject {
 **VB**
 ```vb
 Public Class MyObject
-    <DynamicDependency(DynamicallyAccessedMemberTypes.All, GetType(MyObject))>
     Public Function SayHelloTo(ByVal firstName As String) As String
         Return "Hello " & firstName & "!"
     End Function
@@ -175,14 +174,20 @@ End Class
 
 **C#**
 ```csharp
-IJsObject window = frame.ExecuteJavaScript<IJsObject>("window").Result;
-window.Properties["MyObject"] = new MyObject();
+[DynamicDependency(DynamicallyAccessedMemberTypes.All, typeof(MyObject))]
+private static void InjectObject(IFrame frame) {
+    IJsObject window = frame.ExecuteJavaScript<IJsObject>("window").Result;
+    window.Properties["MyObject"] = new MyObject();
+}
 ```
 
 **VB**
 ```vb
-Dim window As IJsObject = frame.ExecuteJavaScript(Of IJsObject)("window").Result
-window.Properties("MyObject") = New MyObject()
+<DynamicDependency(DynamicallyAccessedMemberTypes.All, GetType(MyObject))>
+Private Shared Sub InjectObject(ByVal frame As IFrame)
+    Dim window As IJsObject = frame.ExecuteJavaScript(Of IJsObject)("window").Result
+    window.Properties("MyObject") = New MyObject()
+End Sub
 ```
 
 
@@ -192,3 +197,11 @@ After that, you can refer to the object and call its method from the JavaScript 
 ```js
 console.log(window.MyObject.SayHelloTo("John"));
 ```
+
+Delegate types that you pass to JavaScript or to `IJsPromise.Then()` need the attribute too, for example `[DynamicDependency(DynamicallyAccessedMemberTypes.All, typeof(Action<object>))]` for a `Then()` callback.
+Without it, JavaScript can't call the delegate, and the `Then()` callbacks are never called.
+With it, publishing reports IL2026 and IL2111 warnings about `Delegate.CreateDelegate()`; they don't affect the injected delegates.
+
+The trimmer also removes the members of collection types that .NET code doesn't use.
+If JavaScript reads `Count` or other properties of a collection, preserve the collection type, for example with `[DynamicDependency(DynamicallyAccessedMemberTypes.PublicProperties, typeof(List<string>))]`.
+Currently, the same is needed to read or set its elements by index.

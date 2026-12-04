@@ -31,7 +31,8 @@ dotnet new dotnetbrowser.blazor.avalonia.app -o BlazorHybrid.AvaloniaUi -li <lic
 
 The project will be created in the folder `BlazorHybrid.AvaloniaUi`.
 
-By default, this project will target `net8.0`. Use `-f` option to specify `net10.0` or `net9.0` instead.
+By default, this project targets `net10.0`. Use the `-f` option to specify
+`net11.0`, `net9.0`, or `net8.0` instead.
 
 The DotNetBrowser agent skill tells AI coding agents how to write code with
 DotNetBrowser. To add it to the project, use the `--agent` option with

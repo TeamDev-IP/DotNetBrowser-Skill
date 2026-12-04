@@ -31,7 +31,8 @@ dotnet new dotnetbrowser.winui.app -o Example.WinUi -li <your_license_key>
 
 The project will be created in the folder `Example.WinUi`.
 
-By default, this project will target `net8.0`. Use `-f` option to specify `net10.0`, `net9.0`, `net7.0`, or `net6.0` instead.
+By default, this project targets `net10.0`. Use the `-f` option to specify
+`net11.0`, `net9.0`, `net8.0`, `net7.0`, or `net6.0` instead.
 
 The DotNetBrowser agent skill tells AI coding agents how to write code with
 DotNetBrowser. To add it to the project, use the `--agent` option with

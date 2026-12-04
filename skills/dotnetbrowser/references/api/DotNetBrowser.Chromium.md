@@ -66,6 +66,20 @@ public string DefaultChromiumDirectory { get; }
 
  [string](https://learn.microsoft.com/dotnet/api/system.string)
 
+##### Remarks
+
+On Windows and macOS, this directory is in the temporary directory of the current user.
+On Linux, it is in the data directory of the current user, usually
+<code>~/.local/share/.DotNetBrowser/chromium</code>, because the Linux temporary directory is
+shared by all users.
+
+##### Exceptions
+
+ [ChromiumBinariesMissingException](DotNetBrowser.Engine.md#DotNetBrowser_Engine_ChromiumBinariesMissingException)
+
+On Linux, the current user has no home directory, or its path is relative. Set <xref href="DotNetBrowser.Engine.EngineOptions.ChromiumDirectory" data-throw-if-not-resolved="false"></xref>
+in this case.
+
 ### Methods
 
 #### <a id="DotNetBrowser_Chromium_ChromiumBinariesExtractor_ExtractBinariesIfNecessary_DotNetBrowser_Engine_EngineOptions_"></a> ExtractBinariesIfNecessary\(EngineOptions\)

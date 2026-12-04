@@ -1,8 +1,8 @@
-<!-- Excerpt of https://teamdev.com/llms.txt (DotNetBrowser section), fetched 2026-11-18. -->
+<!-- Excerpt of https://teamdev.com/llms.txt (DotNetBrowser section), fetched 2026-12-04. -->
 
 ## DotNetBrowser
 
-Current version: 4.5.0. Chromium build: 158.0.8127.37. Release date: 2026-11-18.
+Current version: 4.5.1. Chromium build: 158.0.8127.108. Release date: 2026-12-04.
 
 - [DotNetBrowser | .NET web browser for WPF, Avalonia UI, and WinForms apps](https://teamdev.com/dotnetbrowser/): Add Chromium web browser to your .NET app. Display modern web pages in WPF,  Avalonia UI, WinUI 3, and WinForms. Work with DOM, JS, network, printing, etc.
 
@@ -41,7 +41,7 @@ Current version: 4.5.0. Chromium build: 158.0.8127.37. Release date: 2026-11-18.
 - [Guides](https://teamdev.com/dotnetbrowser/docs/guides/index.md): This guide provides DotNetBrowser feature area guides.
 - [Headless Linux](https://teamdev.com/dotnetbrowser/docs/guides/headless-linux/index.md): This guide explains how to configure X server in headless Linux environment for using DotNetBrowser library.
 - [Installing License](https://teamdev.com/dotnetbrowser/docs/guides/installation/license/index.md): This guide explains how to install DotNetBrowser license key.
-- [JavaScript](https://teamdev.com/dotnetbrowser/docs/guides/gs/javascript/index.md): This guide covers JavaScript execution, injection, type conversion, DOM manipulation, and .NET interaction.
+- [JavaScript](https://teamdev.com/dotnetbrowser/docs/guides/gs/javascript/index.md): This guide covers JavaScript execution and injection, type conversion, DOM manipulation, collections, and calling .NET from JavaScript, including asynchronous methods and threads.
 - [Licensing](https://teamdev.com/dotnetbrowser/docs/guides/licensing/index.md): This guide explains DotNetBrowser licensing types and terms.
 - [Logging | Troubleshooting](https://teamdev.com/dotnetbrowser/docs/guides/troubleshoot/logging/index.md): This guide explains how to configure logging for DotNetBrowser.
 - [MCP servers](https://teamdev.com/dotnetbrowser/docs/tutorials/automation/mcp-servers/index.md): This tutorial explains how to connect MCP servers for AI agents to the embedded browser over the DevTools Protocol.
@@ -90,6 +90,7 @@ Current version: 4.5.0. Chromium build: 158.0.8127.37. Release date: 2026-11-18.
 
 ### Releases
 
+- [DotNetBrowser 4.5.1](https://teamdev.com/dotnetbrowser/releases/2026/v4-5-1/index.md): DotNetBrowser 4.5.1 - .NET 11, Linux security, and fixes.
 - [DotNetBrowser 4.5.0](https://teamdev.com/dotnetbrowser/releases/2026/v4-5-0/index.md): DotNetBrowser 4.5.0 - Audio capture, Task Manager, macOS sandbox.
 - [DotNetBrowser 4.4.1](https://teamdev.com/dotnetbrowser/releases/2026/v4-4-1/index.md): DotNetBrowser 4.4.1 - Chromium 157.0.8103.51 with 9 security fixes.
 - [DotNetBrowser 4.4.0](https://teamdev.com/dotnetbrowser/releases/2026/v4-4-0/index.md): DotNetBrowser 4.4.0 - Chromium 157 with dialog and startup fixes.

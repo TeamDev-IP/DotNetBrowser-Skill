@@ -11,11 +11,38 @@ This guide describes the common exceptions that can be thrown when working with 
 
 These exceptions are thrown when the license check fails for some reason.
 
-* `NoLicenseException` is thrown when the license is missing. It usually happens when no license key is set in the `EngineOptions`, and DotNetBrowser cannot locate a `dotnetbrowser.license` file containing the license key. To troubleshoot this case, check if the license is [added to the project](https://teamdev.com/dotnetbrowser/docs/guides/installation/license/).
-* `InvalidLicenseException` is thrown when the license is configured properly, but the license check fails. The exact reason of the license check failure is provided as the exception message. For instance, this exception can be thrown when the license is expired, or the product binding in the license does not match any of the namespaces.
+`NoLicenseException` is thrown when DotNetBrowser finds no license key at
+all. DotNetBrowser throws it before it starts Chromium. The message lists
+every place DotNetBrowser checked and what it found there:
 
-For example, one of the possible `InvalidLicenseException` messages: `DotNetBrowser license check failed. Reason: This product version is incompatible with the license.`
-It means that the license key specified in the project is incompatible with the referenced DotNetBrowser version. You need to make sure that the correct and valid key is used. 
+```text
+No DotNetBrowser license key was found. Checked:
+  - EngineOptions.LicenseKey: set, but the value is empty.
+  - Embedded resource "dotnetbrowser.license": not found in 42 loaded assemblies.
+  - File "dotnetbrowser.license" in C:\MyApp\bin\Release\net8.0: found, but the file is empty.
+To set up the license, see https://links.teamdev.com/dotnetbrowser-license-not-found
+```
+
+To troubleshoot this case, check that the license is
+[added to the project][guides-license].
+
+`InvalidLicenseException` is thrown when DotNetBrowser finds a key, but the
+license check rejects it. For example, the license has expired, or the
+product binding in the license does not match any of the namespaces. The
+message gives the reason and names the source of the rejected key. If that
+key replaced a key from another source, the message names that source too:
+
+```text
+DotNetBrowser license check failed. Reason: The license key is issued for the previous product version and is not compatible with the current one.
+The key was read from the file C:\MyApp\bin\Release\net8.0\dotnetbrowser.license.
+It replaced a key found in the embedded resource "MyApp.dotnetbrowser.license" of MyApp.dll.
+Read more at https://links.teamdev.com/dotnetbrowser-product-updates
+```
+
+Here, the key in the project is incompatible with the referenced DotNetBrowser
+version. Make sure that the project uses the correct and valid key. If the
+source in the message is not the one you expect, see
+[Which key is used][guides-license-which-key].
 
 Otherwise, feel free to contact our Sales team at [https://teamdev.com/contacts](https://teamdev.com/contacts/) to get the updated license.
 
@@ -248,3 +275,7 @@ End Sub
 browser.Navigation.LoadUrl("https://www.teamdev.com")
 ```
 
+
+
+[guides-license]: https://teamdev.com/dotnetbrowser/docs/guides/installation/license/
+[guides-license-which-key]: https://teamdev.com/dotnetbrowser/docs/guides/installation/license/#which-key-is-used
