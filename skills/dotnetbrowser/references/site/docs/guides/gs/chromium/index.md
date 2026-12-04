@@ -29,7 +29,10 @@ DotNetBrowser extracts the Chromium binaries for the target platform from the co
 
 On Windows, they are placed in the `%LocalAppData%\Temp\dotnetbrowser-chromium` directory.
 
-On macOS and Linux, the binaries are extracted into the user’s temp directory.
+On macOS, the binaries are extracted into the user's temp directory.
+
+On Linux, they are extracted under the user's data directory, usually
+`~/.local/share/.DotNetBrowser/chromium`.
 
 DotNetBrowser checks whether the directory contains the required Chromium files. If no files are found, it extracts the binaries from the DLLs referenced in the application.
 

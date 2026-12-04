@@ -10,7 +10,7 @@ This page describes the software and hardware configurations required to run a p
 ### .NET
 
 * .NET Framework 4.6.2 — 4.8.1  (Windows only)
-* .NET 5 - 10
+* .NET 5 - 11
 
 ### Avalonia UI
 

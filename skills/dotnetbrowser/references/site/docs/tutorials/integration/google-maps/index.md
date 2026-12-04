@@ -213,9 +213,14 @@ must not run on the UI thread. Call it from a background thread, and marshal
 back to the UI thread when you need to update a control.
 
 
-The same rule applies in the other direction. A method that JavaScript calls
-through `window.external` runs on the browser thread, so it should not make
-another blocking JavaScript call.
+A method that JavaScript calls through `window.external` runs on a thread-pool
+thread, so `OnMapInitialized` passes the UI update to the UI thread. It uses
+`Control.BeginInvoke()`, not a blocking call. To learn why, see
+[Threads](https://teamdev.com/dotnetbrowser/docs/guides/gs/javascript/#threads) in the JavaScript guide.
+
+The JavaScript guide also recommends injecting a small class, not the form: the
+page, including the Google Maps script that it loads, can call every public
+member of the injected object. The example injects the form for brevity.
 
 ## Adding markers
 

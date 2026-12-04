@@ -34,7 +34,28 @@ We're aware of two factors that influence that:
 
 * The [remote debugging][remote-debugging] is enabled. Google may block a login attempt if the browser
   exposes the remote debugging port.
-* An outdated browser version. Consider upgrading to the latest DotNetBrowser 4.5.0.
+* An outdated browser version. Consider upgrading to the latest DotNetBrowser 4.5.1.
+
+## Sign-in prompt appears where Chrome or Edge signs in automatically
+
+Chrome or Edge may sign the user in to an intranet site or to Microsoft 365
+without asking for a password, while DotNetBrowser asks for one. Check where
+it asks:
+
+* **A username and password dialog, or a call to `AuthenticateHandler`.** In
+  `AuthenticateHandler`, check the `AuthenticateParameters.Scheme` property.
+  `negotiate` or `ntlm` means Integrated Windows authentication. If the server
+  isn't in the Local intranet zone, list it in `ServerWhiteList` together with
+  the intranet servers that already sign the user in. If the page is open in
+  an incognito profile, open it in a regular profile instead. See
+  [Integrated Windows authentication][sso-iwa]. For `basic` or `digest`, the
+  server asks for a password: provide it in `AuthenticateHandler`.
+* **The Microsoft sign-in page.** The site uses Microsoft Entra ID. Install the
+  Microsoft Single Sign On extension. See [Microsoft Entra ID][sso-entra].
+
+If the user has to sign in again after every restart, see
+[User data is not stored][user-data-not-stored] and
+[Other identity providers][sso-other].
 
 ## User data is not stored
 
@@ -152,6 +173,10 @@ Dim engine As IEngine = EngineFactory.Create(builder.Build())
 [widevine]: https://teamdev.com/dotnetbrowser/docs/guides/gs/media/#widevine
 [remote-debugging]: https://teamdev.com/dotnetbrowser/docs/guides/gs/engine/#remote-debugging-port
 [user-data-dir]: https://teamdev.com/dotnetbrowser/docs/guides/gs/engine/#user-data-directory
+[sso-iwa]: https://teamdev.com/dotnetbrowser/docs/guides/gs/authentication/#integrated-windows-authentication
+[sso-entra]: https://teamdev.com/dotnetbrowser/docs/guides/gs/authentication/#microsoft-entra-id
+[sso-other]: https://teamdev.com/dotnetbrowser/docs/guides/gs/authentication/#other-identity-providers
+[user-data-not-stored]: #user-data-is-not-stored
 [switches]: https://teamdev.com/dotnetbrowser/docs/guides/gs/engine/#chromium-switches
 [architecture]: https://teamdev.com/dotnetbrowser/docs/guides/architecture/
 [chromium-location]: https://teamdev.com/dotnetbrowser/docs/guides/gs/chromium/#location

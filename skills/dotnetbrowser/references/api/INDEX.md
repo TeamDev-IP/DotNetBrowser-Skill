@@ -1,6 +1,6 @@
 # DotNetBrowser API index
 
-DotNetBrowser 4.5.0, generated 2026-11-18. 596 types in 93 namespaces. Each namespace is one file: a list of its types, then every type with all of its members. Find the type below and read only the lines from the last column: `<Namespace>.md:<first>-<last>` is lines `<first>` to `<last>` of `<Namespace>.md`.
+DotNetBrowser 4.5.1, generated 2026-12-04. 596 types in 93 namespaces. Each namespace is one file: a list of its types, then every type with all of its members. Find the type below and read only the lines from the last column: `<Namespace>.md:<first>-<last>` is lines `<first>` to `<last>` of `<Namespace>.md`.
 
 ## DotNetBrowser
 
@@ -248,8 +248,8 @@ DotNetBrowser 4.5.0, generated 2026-11-18. 596 types in 93 namespaces. Each name
 
 | Type | Summary | File and lines |
 |---|---|---|
-| `StartSessionParameters` | The parameters of the `StartSessionHandler`. | DotNetBrowser.Capture.Handlers.md:13-88 |
-| `StartSessionResponse` | A response to the `StartSessionHandler`. | DotNetBrowser.Capture.Handlers.md:90-242 |
+| `StartSessionParameters` | The parameters of the `StartSessionHandler`. | DotNetBrowser.Capture.Handlers.md:13-94 |
+| `StartSessionResponse` | A response to the `StartSessionHandler`. | DotNetBrowser.Capture.Handlers.md:96-248 |
 
 ## DotNetBrowser.Card
 
@@ -344,8 +344,8 @@ DotNetBrowser 4.5.0, generated 2026-11-18. 596 types in 93 namespaces. Each name
 
 | Type | Summary | File and lines |
 |---|---|---|
-| `ChromiumBinariesExtractor` | A tool that is used to extract the corresponding Chromium binaries. | DotNetBrowser.Chromium.md:13-89 |
-| `ChromiumInfo` | Provides information about the Chromium engine used in DotNetBrowser. | DotNetBrowser.Chromium.md:91-129 |
+| `ChromiumBinariesExtractor` | A tool that is used to extract the corresponding Chromium binaries. | DotNetBrowser.Chromium.md:13-103 |
+| `ChromiumInfo` | Provides information about the Chromium engine used in DotNetBrowser. | DotNetBrowser.Chromium.md:105-143 |
 
 ## DotNetBrowser.ContextMenu
 

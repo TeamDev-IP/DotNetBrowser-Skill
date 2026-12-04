@@ -39,7 +39,7 @@ With IWA, Chromium can authenticate the user to a web server or proxy without ev
 If you specify multiple server names in the list, separate them with commas. Wildcards (*) are allowed.
 
 **Note**
-Since Chromium 81 integrated authentication is disabled for Incognito mode. In this case, the `AuthenticateHandler` handler will be invoked to supply username and password. Since DotNetBrowser 2.23.3 it is possible to override this behavior. For this purpose, it is necessary to add the `--ambient-authentication-in-private-modes-enabled` Chromium switch to override the [AmbientAuthenticationInPrivateModesEnabled](https://chromeenterprise.google/policies/#AmbientAuthenticationInPrivateModesEnabled) policy.
+Since Chromium 81 integrated authentication is disabled for Incognito mode. In this case, the `AuthenticateHandler` handler will be invoked to supply username and password. Since DotNetBrowser 2.23.3 it is possible to override this behavior. For this purpose, it is necessary to add the `--enable-ambient-authentication-in-private-modes=1` Chromium switch to override the [AmbientAuthenticationInPrivateModesEnabled](https://chromeenterprise.google/policies/#AmbientAuthenticationInPrivateModesEnabled) policy.
 
 
 ### HTTP server authorization whitelist

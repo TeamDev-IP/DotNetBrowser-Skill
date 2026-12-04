@@ -55,8 +55,9 @@ every platform your application supports.
 **What happens at runtime:** during the first launch, DotNetBrowser checks the
 Chromium binaries directory. If the required files are not there, it extracts
 them from the Chromium assembly. On Windows, the default directory is
-`%LocalAppData%\Temp\dotnetbrowser-chromium`. On Linux and macOS, it is the
-user's temp directory. The subsequent launches reuse the extracted binaries.
+`%LocalAppData%\Temp\dotnetbrowser-chromium`. On macOS, it is the user's temp
+directory. On Linux, it is usually `~/.local/share/.DotNetBrowser/chromium`.
+Subsequent launches reuse the extracted binaries.
 See [Extraction](https://teamdev.com/dotnetbrowser/docs/guides/gs/chromium/#extraction) for the details.
 
 To place the binaries elsewhere, set the [Chromium binaries
