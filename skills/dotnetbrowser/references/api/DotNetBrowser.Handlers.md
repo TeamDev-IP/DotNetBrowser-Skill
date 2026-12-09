@@ -16,13 +16,13 @@ The default implementation of the <xref href="DotNetBrowser.Handlers.IHandler%60
 
 ### Interfaces
 
- [IHandler<TParameters\>](DotNetBrowser.Handlers.md#DotNetBrowser_Handlers_IHandler_1)
-
-The common interface for all handlers that must be executed synchronously, but do not have to return a value.
-
  [IHandler<TParameters, TResponse\>](DotNetBrowser.Handlers.md#DotNetBrowser_Handlers_IHandler_2)
 
 The common interface for all handlers.
+
+ [IHandler<TParameters\>](DotNetBrowser.Handlers.md#DotNetBrowser_Handlers_IHandler_1)
+
+The common interface for all handlers that must be executed synchronously, but do not have to return a value.
 
 ## <a id="DotNetBrowser_Handlers_AsyncHandler_2"></a> Class AsyncHandler<TParameters, TResponse\>
 

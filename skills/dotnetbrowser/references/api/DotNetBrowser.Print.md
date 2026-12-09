@@ -60,13 +60,13 @@ The print settings available when printing HTML content on the PDF printer.
 
 Print settings available when printing HTML content on a physical printer.
 
- [PdfPrinter.IPdfSettings](DotNetBrowser.Print.md#DotNetBrowser_Print_PdfPrinter_IPdfSettings)
-
-The print settings available when printing PDF content on the PDF printer.
-
  [SystemPrinter.IPdfSettings](DotNetBrowser.Print.md#DotNetBrowser_Print_SystemPrinter_IPdfSettings)
 
 Print settings available when printing PDF content on a physical printer.
+
+ [PdfPrinter.IPdfSettings](DotNetBrowser.Print.md#DotNetBrowser_Print_PdfPrinter_IPdfSettings)
+
+The print settings available when printing PDF content on the PDF printer.
 
  [IPrintJob<TPrintSettings\>](DotNetBrowser.Print.md#DotNetBrowser_Print_IPrintJob_1)
 

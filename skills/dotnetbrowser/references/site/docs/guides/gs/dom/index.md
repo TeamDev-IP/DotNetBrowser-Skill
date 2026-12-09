@@ -28,6 +28,8 @@ Dim document As IDocument = frame.Document
 
 ## Finding elements
 
+A search covers one document. It doesn't reach the documents of iframes or the content of shadow roots; see [Elements in iframes](#elements-in-iframes) and [Shadow DOM](#shadow-dom). If a search finds nothing for an element that a script adds to the page, the script may not have added it yet; see [Waiting for page content](https://teamdev.com/dotnetbrowser/docs/guides/gs/navigation/#waiting-for-page-content).
+
 You can find HTML elements inside an element by different conditions. The code sample below demonstrates how to find all `DIV` elements inside the document element:
 
 
@@ -98,7 +100,7 @@ Dim result As IXPathResult = node.Evaluate("count(//div)")
 
 
 
-The evaluation result is stored in the `IXPathResult` object. Make sure that the result contains the expected value type, for example, `Number`, `Boolean`, `String`, `Node`, and extract the value itself:
+The evaluation result is stored in the `IXPathResult` object. Make sure that the result contains the expected value type, for example, `Number`, `Boolean`, `String`, and extract the value itself:
 
 
 **C#**
@@ -115,6 +117,76 @@ If result.Type = XPathResultType.Number Then
 End If
 ```
 
+
+
+To get the nodes that an expression finds, pass the result type to `Evaluate()` and read the property for that type:
+
+* `FirstOrderedNode` or `AnyUnorderedNode`: `Node` returns the first matching node in document order (`FirstOrderedNode`) or any matching node (`AnyUnorderedNode`), or `null` when nothing matches.
+* `OrderedNodeSnapshot` or `UnorderedNodeSnapshot`: `NodesSnapshot` returns all matching nodes.
+* `OrderedNodeIterator` or `UnorderedNodeIterator`: `Iterator` returns the matching nodes one by one as you go through it.
+
+Reading the property of another type throws `XPathException`. Without a type, `Evaluate()` uses `XPathResultType.Any`, and the expression decides the type. For an expression that selects nodes, the result type is `UnorderedNodeIterator`, so `Node` and `NodesSnapshot` throw.
+
+These properties return the nodes as `INode`. To use the members of an element, such as `Attributes`, cast the node to `IElement`. For example, the following code finds a link by its text. `normalize-space()` removes the spaces and line breaks around the text and replaces each sequence of them inside the text with a single space before comparing:
+
+
+**C#**
+```csharp
+IXPathResult result = document.Evaluate("//a[normalize-space()='Next']",
+    XPathResultType.FirstOrderedNode);
+IElement link = result.Node as IElement;
+string href = link?.Attributes["href"];
+```
+
+**VB**
+```vb
+Dim result As IXPathResult = document.Evaluate("//a[normalize-space()='Next']",
+    XPathResultType.FirstOrderedNode)
+Dim link As IElement = TryCast(result.Node, IElement)
+Dim href As String = link?.Attributes("href")
+```
+
+
+
+Prefer a snapshot to an iterator. You can go through an iterator only once, and it stops returning nodes when the document changes, for example, when a script on the page adds an element. A snapshot keeps the nodes that it found:
+
+
+**C#**
+```csharp
+IXPathResult links = document.Evaluate("//a[@href]",
+    XPathResultType.OrderedNodeSnapshot);
+try
+{
+    foreach (INode node in links.NodesSnapshot)
+    {
+        var link = (IElement)node;
+        Console.WriteLine($"{link.InnerText}: {link.Attributes["href"]}");
+    }
+}
+catch (XPathException)
+{
+    // Nothing matches (4.5.1 and earlier). See the note below.
+}
+```
+
+**VB**
+```vb
+Dim links As IXPathResult = document.Evaluate("//a[@href]",
+    XPathResultType.OrderedNodeSnapshot)
+Try
+    For Each node As INode In links.NodesSnapshot
+        Dim link = DirectCast(node, IElement)
+        Console.WriteLine($"{link.InnerText}: {link.Attributes("href")}")
+    Next
+Catch ex As XPathException
+    ' Nothing matches (4.5.1 and earlier). See the note below.
+End Try
+```
+
+
+
+**Important**
+In DotNetBrowser 4.5.1 and earlier, when nothing matches, `NodesSnapshot` throws `XPathException` instead of returning an empty collection.
 
 
 ### Query selector
@@ -170,6 +242,158 @@ Dim node As INode = inspection.Node
 
 
 ## Working with elements
+
+### Reading content
+
+To read the content of an element, use the following `IElement` properties:
+
+* `InnerText` returns the text as the page shows it: without hidden elements and with the spaces collapsed. If the element itself isn't rendered, for example, it is inside a `display: none` element, `InnerText` returns the same text as `TextContent`.
+* `TextContent` returns all text of the element and its descendants, including hidden elements and the code of `<script>` elements, with the spaces as in the HTML source.
+* `InnerHtml` returns the HTML inside the element.
+* `OuterHtml` returns the HTML of the element, including its own tag.
+
+For example, for the following element:
+
+```html
+<p id="note">Hi, <b>you</b>!<span style="display: none">Draft</span></p>
+```
+
+the properties return:
+
+
+**C#**
+```csharp
+IElement note = document.GetElementById("note");
+string text = note.InnerText;       // Hi, you!
+string allText = note.TextContent;  // Hi, you!Draft
+string html = note.InnerHtml;       // Hi, <b>you</b>!<span ...>Draft</span>
+string outerHtml = note.OuterHtml;  // <p id="note">...</p>
+```
+
+**VB**
+```vb
+Dim note As IElement = document.GetElementById("note")
+Dim text As String = note.InnerText      ' Hi, you!
+Dim allText As String = note.TextContent ' Hi, you!Draft
+Dim html As String = note.InnerHtml      ' Hi, <b>you</b>!<span ...>Draft</span>
+Dim outerHtml As String = note.OuterHtml ' <p id="note">...</p>
+```
+
+
+
+To get the HTML of a whole frame, use `IFrame.Html`. See [Accessing HTML](https://teamdev.com/dotnetbrowser/docs/guides/gs/content/#accessing-html) in the Content guide.
+
+### An element's own text
+
+`InnerText` and `TextContent` include the text of child elements. When a value sits next to a label in the same element, read only the text nodes of the element. `Children` returns all child nodes, including text nodes, and `NodeValue` returns the text of a text node. For example, for the following element:
+
+```html
+<div id="price"><span>Price:</span> 42 USD</div>
+```
+
+the code below returns only the price:
+
+
+**C#**
+```csharp
+IElement price = document.GetElementById("price");
+string value = string.Concat(price.Children
+        .Where(n => n.Type == NodeType.TextNode)
+        .Select(n => n.NodeValue))
+    .Trim(); // 42 USD
+```
+
+**VB**
+```vb
+Dim price As IElement = document.GetElementById("price")
+Dim value As String = String.Concat(price.Children _
+        .Where(Function(n) n.Type = NodeType.TextNode) _
+        .Select(Function(n) n.NodeValue)) _
+    .Trim() ' 42 USD
+```
+
+
+
+### Reading a table
+
+To read a table into objects, go through its rows and read the text of the cells. For example, for the following table:
+
+```html
+<table id="stock">
+  <tr><th>Product</th><th>Quantity</th></tr>
+  <tr><td>Apple</td><td>3</td></tr>
+  <tr><td>Pear</td><td>5</td></tr>
+</table>
+```
+
+the code below creates a `StockItem` for each row. The header row has `<th>` cells and no `<td>` cells, so the code skips it:
+
+
+**C#**
+```csharp
+var items = new List<StockItem>();
+IElement table = document.GetElementById("stock");
+foreach (IElement row in table.GetElementsByTagName("tr"))
+{
+    List<IElement> cells = row.GetElementsByTagName("td").ToList();
+    // Skip the header row and the rows with fewer than two cells.
+    if (cells.Count < 2)
+    {
+        continue;
+    }
+
+    items.Add(new StockItem
+    {
+        Product = cells[0].InnerText,
+        Quantity = int.Parse(cells[1].InnerText)
+    });
+}
+```
+
+**VB**
+```vb
+Dim items As New List(Of StockItem)()
+Dim table As IElement = document.GetElementById("stock")
+For Each row As IElement In table.GetElementsByTagName("tr")
+    Dim cells As List(Of IElement) = row.GetElementsByTagName("td").ToList()
+    ' Skip the header row and the rows with fewer than two cells.
+    If cells.Count < 2 Then
+        Continue For
+    End If
+
+    items.Add(New StockItem With {
+        .Product = cells(0).InnerText,
+        .Quantity = Integer.Parse(cells(1).InnerText)
+    })
+Next
+```
+
+
+
+The `StockItem` class may look like this:
+
+
+**C#**
+```csharp
+public class StockItem
+{
+    public string Product { get; set; }
+    public int Quantity { get; set; }
+}
+```
+
+**VB**
+```vb
+Public Class StockItem
+    Public Property Product As String
+    Public Property Quantity As Integer
+End Class
+```
+
+
+
+For an end-to-end example that reads data from a page, see [How to monitor product prices and stock with C# and DotNetBrowser][blog-price-monitor].
+
 ### Element bounds
 
 You can get bounds of the `IElement` with the position relative to the top-left of the viewport of the current `IDocument` as follows:
@@ -260,6 +484,171 @@ End If
 ```
 
 
+
+## Elements in iframes
+
+Each iframe has its own `IFrame` and `IDocument`. To find an element in an iframe, get the frame and search its document. This works for iframes from other origins too.
+
+`IBrowser.AllFrames` returns all frames of the page: the main frame and all iframes, including nested ones. `IFrame.Children` returns the child frames of a frame. To find a frame, compare `IFrame.Name` with the `name` attribute of its `<iframe>` element. For an `<iframe>` without the `name` attribute, `Name` is an empty string:
+
+
+**C#**
+```csharp
+IFrame report = browser.AllFrames
+                       .FirstOrDefault(f => f.Name == "report");
+IElement total = report?.Document?.GetElementById("total");
+```
+
+**VB**
+```vb
+Dim report As IFrame = browser.AllFrames _
+    .FirstOrDefault(Function(f) f.Name = "report")
+Dim total As IElement = report?.Document?.GetElementById("total")
+```
+
+
+
+To get the document of an `<iframe>` element, cast the element to `IFrameElement` and read `ContentDocument`. This also works for iframes without a name. It returns the current document of the iframe, or `null` when there is none, for example, after the page removes the iframe:
+
+
+**C#**
+```csharp
+var iframe = document.GetElementByCssSelector("iframe[name='report']")
+    as IFrameElement;
+IDocument reportDocument = iframe?.ContentDocument;
+string title = reportDocument?.GetElementByTagName("title")?.InnerText;
+```
+
+**VB**
+```vb
+Dim iframe = TryCast(document.GetElementByCssSelector("iframe[name='report']"),
+    IFrameElement)
+Dim reportDocument As IDocument = iframe?.ContentDocument
+Dim title As String = reportDocument?.GetElementByTagName("title")?.InnerText
+```
+
+
+
+`IDocument` has no `Title` property, and `IBrowser.Title` returns the title of the main page, so the code above reads the `<title>` element of the iframe.
+
+### When an iframe loads a new page
+
+When an iframe loads a new page, its old `IDocument` and the `IElement` objects from it are disposed, and using them throws `ObjectDisposedException`. Get the document again after the [`FrameLoadFinished`](https://teamdev.com/dotnetbrowser/docs/guides/gs/navigation/#frame-load-finished) event fires for that frame. Use the `IFrame` from the event: the iframe can get a new `IFrame` object, for example, when it loads a page from another site.
+
+Subscribe to the event before the iframe starts loading, so that you don't miss it. The event fires for every page that the iframe loads, including pages that a script on the page loads into it, so also check the address of the loaded page. For example, the following code changes the address of the `report` iframe and waits until it loads:
+
+
+**C#**
+```csharp
+var loaded = new TaskCompletionSource<IFrame>();
+EventHandler<FrameLoadFinishedEventArgs> onLoaded = (s, e) =>
+{
+    if (!e.Frame.IsMain && e.Frame.Name == "report"
+        && e.ValidatedUrl.EndsWith("/q2.html", StringComparison.Ordinal))
+    {
+        loaded.TrySetResult(e.Frame);
+    }
+};
+
+browser.Navigation.FrameLoadFinished += onLoaded;
+try
+{
+    await browser.MainFrame.ExecuteJavaScript(
+        "document.getElementsByName('report')[0].src = 'q2.html'");
+
+    TimeSpan timeout = TimeSpan.FromSeconds(30);
+    if (await Task.WhenAny(loaded.Task, Task.Delay(timeout)) == loaded.Task)
+    {
+        IFrame report = await loaded.Task;
+        string title = report.Document?.GetElementByTagName("title")
+                             ?.InnerText;
+    }
+    else
+    {
+        // The iframe did not load in time.
+    }
+}
+finally
+{
+    browser.Navigation.FrameLoadFinished -= onLoaded;
+}
+```
+
+**VB**
+```vb
+Dim loaded As New TaskCompletionSource(Of IFrame)()
+Dim onLoaded As EventHandler(Of FrameLoadFinishedEventArgs) =
+    Sub(s, e)
+        If Not e.Frame.IsMain AndAlso e.Frame.Name = "report" AndAlso
+           e.ValidatedUrl.EndsWith("/q2.html", StringComparison.Ordinal) Then
+            loaded.TrySetResult(e.Frame)
+        End If
+    End Sub
+
+AddHandler browser.Navigation.FrameLoadFinished, onLoaded
+Try
+    Await browser.MainFrame.ExecuteJavaScript(
+        "document.getElementsByName('report')[0].src = 'q2.html'")
+
+    Dim timeout As TimeSpan = TimeSpan.FromSeconds(30)
+    Dim first As Task = Await Task.WhenAny(loaded.Task, Task.Delay(timeout))
+    If first Is loaded.Task Then
+        Dim report As IFrame = Await loaded.Task
+        Dim title As String =
+            report.Document?.GetElementByTagName("title")?.InnerText
+    Else
+        ' The iframe did not load in time.
+    End If
+Finally
+    RemoveHandler browser.Navigation.FrameLoadFinished, onLoaded
+End Try
+```
+
+
+
+The event also fires when the server answers with an error, such as 404. The frame then holds the server's response, which can be empty, at the same address. To detect this, check `ResponseCode` in the `NavigationFinished` event for this frame, as in [Tracking the navigation status](https://teamdev.com/dotnetbrowser/docs/guides/gs/navigation/#tracking-the-navigation-status), or check the content that you expect.
+
+## Shadow DOM
+
+A web component can keep its elements in a shadow root: a separate tree attached to an element of the page, the host element. A search in a document doesn't reach the elements under a shadow root, and the `InnerHtml` and `Children` of the host element don't include them. The DOM API has no members for shadow DOM, but you can read the `shadowRoot` property of the host element through [`IJsObject`](https://teamdev.com/dotnetbrowser/docs/guides/gs/javascript/#dom-wrappers) and search inside the root:
+
+
+**C#**
+```csharp
+var host = document.GetElementById("player") as IJsObject;
+INode shadowRoot = host?.Properties["shadowRoot"] as INode;
+IElement button = shadowRoot?.GetElementByCssSelector(".play");
+```
+
+**VB**
+```vb
+Dim host = TryCast(document.GetElementById("player"), IJsObject)
+Dim shadowRoot As INode = TryCast(host?.Properties("shadowRoot"), INode)
+Dim button As IElement = shadowRoot?.GetElementByCssSelector(".play")
+```
+
+
+
+The search methods, such as `GetElementByCssSelector()` and `GetElementsByTagName()`, work on the root. `Evaluate()` throws `XPathException` on the root itself, but works on the elements inside it.
+
+The root has no `InnerHtml`. To get the HTML under it, use JavaScript:
+
+
+**C#**
+```csharp
+string html = await browser.MainFrame.ExecuteJavaScript<string>(
+    "document.getElementById('player').shadowRoot.innerHTML");
+```
+
+**VB**
+```vb
+Dim html As String = Await browser.MainFrame.ExecuteJavaScript(Of String)(
+    "document.getElementById('player').shadowRoot.innerHTML")
+```
+
+
+
+For a closed shadow root, created with `mode: 'closed'`, `shadowRoot` is `null` both through `IJsObject` and in JavaScript, so you can't reach its content this way.
 
 ## DOM events
 
@@ -487,7 +876,7 @@ Using this approach, you can select only one required option.
 
 ### Simulating click
 
-To simulate a mouse click on an element, use the following method:
+To simulate a click on an element without mouse input, use the following method:
 
 
 **C#**
@@ -503,6 +892,8 @@ element.Click()
 
 
 When `Click()` is used with the supported elements, such as an `<input>`, it fires the element's `click` event. This event bubbles up to the elements higher in the document tree and fires their `click` events.
+
+The page doesn't get the `mousedown` and `mouseup` events, and focus doesn't move to the element. The event fires even if the element is hidden, covered by another element, or outside the visible area of the page. To click the element with the mouse as a user does, see [Simulating user input](https://teamdev.com/dotnetbrowser/docs/guides/gs/browser/#simulating-user-input).
 
 ### Dispatching events
 
@@ -621,3 +1012,5 @@ browser.InjectCssHandler =
 ```
 
 
+
+[blog-price-monitor]: https://teamdev.com/dotnetbrowser/blog/monitor-product-prices/

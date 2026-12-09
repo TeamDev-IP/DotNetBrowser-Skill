@@ -99,7 +99,7 @@ Read [more](https://teamdev.com/dotnetbrowser/docs/guides/gs/browser-view/#off-s
 
 ### Language
 
-This option configures the language used on the default error pages and message [dialogs](https://teamdev.com/dotnetbrowser/docs/guides/gs/dialogs/). By default, the language is dynamically configured according to the default locale of your .NET application. If the list of [supported languages](https://api.dotnetbrowser.dev/4.5.1/api/DotNetBrowser.Ui.Language) does not contain the language obtained from the .NET application locale, American English is used.
+This option configures the language used on the default error pages and message [dialogs](https://teamdev.com/dotnetbrowser/docs/guides/gs/dialogs/). By default, the language is dynamically configured according to the default locale of your .NET application. If the list of [supported languages](https://teamdev.com/dotnetbrowser/api/4.6.0/api/DotNetBrowser.Ui.Language.html) does not contain the language obtained from the .NET application locale, American English is used.
 
 Current option allows to override the default behavior and configure the Chromium engine with the given language. See the code sample below:
 
@@ -323,6 +323,80 @@ If the specified scheme cannot be intercepted, the corresponding exception will 
 
 
 
+#### Supplying response headers later
+
+`CreateUrlRequestJob()` requires the HTTP status code and response headers
+when the job is created. If they are not available yet, you can create a
+`DeferredUrlRequestJob` and return it from the handler. This avoids blocking
+other intercepted requests while the response is prepared.
+
+Since DotNetBrowser 4.6.0, you can supply the status code and headers later
+from any thread. In this example, the delay simulates preparing a response:
+
+
+**C#**
+```csharp
+Handler<InterceptRequestParameters, InterceptRequestResponse> handler =
+    new Handler<InterceptRequestParameters, InterceptRequestResponse>(p =>
+    {
+        DeferredUrlRequestJob deferredJob =
+            p.Network.CreateDeferredUrlRequestJob(p.UrlRequest);
+
+        Task.Run(async () =>
+        {
+            await Task.Delay(1000);
+            UrlRequestJob job = deferredJob.Start(new UrlRequestJobOptions
+            {
+                HttpStatusCode = HttpStatusCode.OK,
+                Headers = new List<HttpHeader>
+                {
+                    new HttpHeader("Content-Type", "text/plain")
+                }
+            });
+            await job.WriteAsync(Encoding.UTF8.GetBytes("Hello world!"));
+            job.Complete();
+        });
+
+        return InterceptRequestResponse.Intercept(deferredJob);
+    });
+```
+
+**VB**
+```vb
+Dim handler =
+    New Handler(Of InterceptRequestParameters, InterceptRequestResponse)(
+        Function(p)
+            Dim deferredJob As DeferredUrlRequestJob =
+                p.Network.CreateDeferredUrlRequestJob(p.UrlRequest)
+
+            Task.Run(Async Function()
+                         Await Task.Delay(1000)
+                         Dim options = New UrlRequestJobOptions With {
+                             .HttpStatusCode = HttpStatusCode.OK,
+                             .Headers = New List(Of HttpHeader) From {
+                                 New HttpHeader("Content-Type", "text/plain")
+                             }
+                         }
+                         Dim job As UrlRequestJob = deferredJob.Start(options)
+                         Await job.WriteAsync(
+                             Encoding.UTF8.GetBytes("Hello world!"))
+                         job.Complete()
+                     End Function)
+
+            Return InterceptRequestResponse.Intercept(deferredJob)
+        End Function)
+```
+
+
+
+`Start()` supplies the status code and headers and returns a `UrlRequestJob`.
+Write the response body to this job and call `Complete()` when finished.
+
+The example omits error handling. If you cannot prepare the response before
+calling `Start()`, call `Fail()` on the deferred job. If writing fails after
+`Start()` returns, call `Fail()` on the returned job. A deferred job can be
+started or failed only once; the request remains pending until then.
+
 ### User agent
 
 Using this option you can configure the default user agent string. See the code sample below:
@@ -387,7 +461,7 @@ Do not open the remote debugging URL in other web browser applications such as M
 
 
 **Note**
-The remote debugging feature is compatible only with the Chromium version used by DotNetBrowser library. For example, if you use DotNetBrowser 4.5.1 based on Chromium 158.0.8127.108, you can open the remote debugging URL only in the same Chromium/Google Chrome.
+The remote debugging feature is compatible only with the Chromium version used by DotNetBrowser library. For example, if you use DotNetBrowser 4.6.0 based on Chromium 159.0.8154.59, you can open the remote debugging URL only in the same Chromium/Google Chrome.
 <br>
 <br>
 We recommend loading the remote debugging URL in an `IBrowser` instance instead of Google Chrome.

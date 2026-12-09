@@ -17,6 +17,10 @@
 The upload data as bytes.
 Can be empty if the form doesn't contain any data.
 
+ [DeferredUrlRequestJob](DotNetBrowser.Net.md#DotNetBrowser_Net_DeferredUrlRequestJob)
+
+An intercepted URL request that waits for its HTTP status code and response headers.
+
  [FileValue](DotNetBrowser.Net.md#DotNetBrowser_Net_FileValue)
 
  [FormData](DotNetBrowser.Net.md#DotNetBrowser_Net_FormData)
@@ -87,7 +91,7 @@ Represents the single HTTP header with all its values.
 
 Allows access and modifying to the network-level activities.
 
- [IUploadData<T\>](DotNetBrowser.Net.md#DotNetBrowser_Net_IUploadData_1)
+ [IUploadData](DotNetBrowser.Net.md#DotNetBrowser_Net_IUploadData)
 
 The upload data associated with a `UrlRequest`. The upload data can be in the `text/plain`,
 `application/x-www-form-urlencoded`, or `multipart/form-data` format.The upload data type depends on the
@@ -95,7 +99,7 @@ content of the `Content-Type` header. If the `Content-Type` header is missing or
 a valid substring indicating the corresponding upload data type, the upload data will be in a binary
 format.
 
- [IUploadData](DotNetBrowser.Net.md#DotNetBrowser_Net_IUploadData)
+ [IUploadData<T\>](DotNetBrowser.Net.md#DotNetBrowser_Net_IUploadData_1)
 
 The upload data associated with a `UrlRequest`. The upload data can be in the `text/plain`,
 `application/x-www-form-urlencoded`, or `multipart/form-data` format.The upload data type depends on the
@@ -200,6 +204,109 @@ The upload data as a byte array.
  [BytesData](DotNetBrowser.Net.md#DotNetBrowser_Net_BytesData)
 
 The new <xref href="DotNetBrowser.Net.BytesData" data-throw-if-not-resolved="false"></xref> instance.
+
+## <a id="DotNetBrowser_Net_DeferredUrlRequestJob"></a> Class DeferredUrlRequestJob
+
+Namespace: [DotNetBrowser.Net](DotNetBrowser.Net.md)  
+Assembly: DotNetBrowser.dll  
+
+An intercepted URL request that waits for its HTTP status code and response headers.
+
+```csharp
+public sealed class DeferredUrlRequestJob
+```
+
+##### Inheritance
+
+[object](https://learn.microsoft.com/dotnet/api/system.object) ← 
+[DeferredUrlRequestJob](DotNetBrowser.Net.md#DotNetBrowser_Net_DeferredUrlRequestJob)
+
+##### Inherited Members
+
+[object.Equals\(object\)](https://learn.microsoft.com/dotnet/api/system.object.equals\#system\-object\-equals\(system\-object\)), 
+[object.Equals\(object, object\)](https://learn.microsoft.com/dotnet/api/system.object.equals\#system\-object\-equals\(system\-object\-system\-object\)), 
+[object.GetHashCode\(\)](https://learn.microsoft.com/dotnet/api/system.object.gethashcode), 
+[object.GetType\(\)](https://learn.microsoft.com/dotnet/api/system.object.gettype), 
+[object.ReferenceEquals\(object, object\)](https://learn.microsoft.com/dotnet/api/system.object.referenceequals), 
+[object.ToString\(\)](https://learn.microsoft.com/dotnet/api/system.object.tostring)
+
+### Remarks
+
+Return <xref href="DotNetBrowser.Net.Handlers.InterceptRequestResponse.Intercept(DotNetBrowser.Net.DeferredUrlRequestJob)" data-throw-if-not-resolved="false"></xref> from the handler right away,
+then call either <xref href="DotNetBrowser.Net.DeferredUrlRequestJob.Start(DotNetBrowser.Net.Handlers.UrlRequestJobOptions)" data-throw-if-not-resolved="false"></xref> or <xref href="DotNetBrowser.Net.DeferredUrlRequestJob.Fail" data-throw-if-not-resolved="false"></xref> exactly once, from any thread. The request
+stays pending until one of them is called. Use it when the response headers are not known while the
+handler runs, for example, when the request is forwarded to another server. This way, the handler does
+not delay other intercepted URL requests.
+
+### Properties
+
+#### <a id="DotNetBrowser_Net_DeferredUrlRequestJob_UrlRequest"></a> UrlRequest
+
+Gets the <xref href="DotNetBrowser.Net.UrlRequest" data-throw-if-not-resolved="false"></xref> associated with this job.
+
+```csharp
+public UrlRequest UrlRequest { get; }
+```
+
+##### Property Value
+
+ [UrlRequest](DotNetBrowser.Net.md#DotNetBrowser_Net_UrlRequest)
+
+### Methods
+
+#### <a id="DotNetBrowser_Net_DeferredUrlRequestJob_Fail"></a> Fail\(\)
+
+Fails the request without supplying the HTTP status code and response headers.
+
+```csharp
+public void Fail()
+```
+
+##### Exceptions
+
+ [InvalidOperationException](https://learn.microsoft.com/dotnet/api/system.invalidoperationexception)
+
+The job has already been started or failed.
+
+#### <a id="DotNetBrowser_Net_DeferredUrlRequestJob_Start_DotNetBrowser_Net_Handlers_UrlRequestJobOptions_"></a> Start\(UrlRequestJobOptions\)
+
+Supplies the HTTP status code and response headers and returns the job for writing the response data.
+
+```csharp
+public UrlRequestJob Start(UrlRequestJobOptions options)
+```
+
+##### Parameters
+
+`options` [UrlRequestJobOptions](DotNetBrowser.Net.Handlers.md#DotNetBrowser_Net_Handlers_UrlRequestJobOptions)
+
+The HTTP status code and headers of the response.
+
+##### Returns
+
+ [UrlRequestJob](DotNetBrowser.Net.md#DotNetBrowser_Net_UrlRequestJob)
+
+The <xref href="DotNetBrowser.Net.UrlRequestJob" data-throw-if-not-resolved="false"></xref> to write the response data with, and then to complete or fail.
+
+##### Remarks
+
+The <code class="paramref">options</code> are validated before the job is started. If they are invalid, the job
+stays pending, and you can call <xref href="DotNetBrowser.Net.DeferredUrlRequestJob.Start(DotNetBrowser.Net.Handlers.UrlRequestJobOptions)" data-throw-if-not-resolved="false"></xref> again with valid options or call
+<xref href="DotNetBrowser.Net.DeferredUrlRequestJob.Fail" data-throw-if-not-resolved="false"></xref>.
+
+##### Exceptions
+
+ [ArgumentNullException](https://learn.microsoft.com/dotnet/api/system.argumentnullexception)
+
+<code class="paramref">options</code> is <code>null</code>.
+
+ [ArgumentException](https://learn.microsoft.com/dotnet/api/system.argumentexception)
+
+<code class="paramref">options</code> contains a <code>null</code> header.
+
+ [InvalidOperationException](https://learn.microsoft.com/dotnet/api/system.invalidoperationexception)
+
+The job has already been started or failed.
 
 ## <a id="DotNetBrowser_Net_FileValue"></a> Class FileValue
 
@@ -2349,6 +2456,43 @@ The <xref href="DotNetBrowser.Net.INetwork" data-throw-if-not-resolved="false"><
 
 ### Methods
 
+#### <a id="DotNetBrowser_Net_INetwork_CreateDeferredUrlRequestJob_DotNetBrowser_Net_UrlRequest_"></a> CreateDeferredUrlRequestJob\(UrlRequest\)
+
+Creates a new <xref href="DotNetBrowser.Net.DeferredUrlRequestJob" data-throw-if-not-resolved="false"></xref> instance for an intercepted URL request whose
+HTTP status code and response headers are supplied later.
+
+```csharp
+DeferredUrlRequestJob CreateDeferredUrlRequestJob(UrlRequest request)
+```
+
+##### Parameters
+
+`request` [UrlRequest](DotNetBrowser.Net.md#DotNetBrowser_Net_UrlRequest)
+
+The intercepted <xref href="DotNetBrowser.Net.UrlRequest" data-throw-if-not-resolved="false"></xref> instance to bind the job with.
+
+##### Returns
+
+ [DeferredUrlRequestJob](DotNetBrowser.Net.md#DotNetBrowser_Net_DeferredUrlRequestJob)
+
+A new <xref href="DotNetBrowser.Net.DeferredUrlRequestJob" data-throw-if-not-resolved="false"></xref> instance.
+
+##### Remarks
+
+Return <xref href="DotNetBrowser.Net.Handlers.InterceptRequestResponse.Intercept(DotNetBrowser.Net.DeferredUrlRequestJob)" data-throw-if-not-resolved="false"></xref> right away,
+then call <xref href="DotNetBrowser.Net.DeferredUrlRequestJob.Start(DotNetBrowser.Net.Handlers.UrlRequestJobOptions)" data-throw-if-not-resolved="false"></xref> or <xref href="DotNetBrowser.Net.DeferredUrlRequestJob.Fail" data-throw-if-not-resolved="false"></xref>
+from any thread, so that the handler does not delay other intercepted URL requests.
+
+##### Exceptions
+
+ [ArgumentNullException](https://learn.microsoft.com/dotnet/api/system.argumentnullexception)
+
+<code class="paramref">request</code> is <code>null</code>.
+
+ [ObjectDisposedException](https://learn.microsoft.com/dotnet/api/system.objectdisposedexception)
+
+The <xref href="DotNetBrowser.Net.INetwork" data-throw-if-not-resolved="false"></xref> object has already been disposed.
+
 #### <a id="DotNetBrowser_Net_INetwork_CreateUrlRequestJob_DotNetBrowser_Net_UrlRequest_DotNetBrowser_Net_Handlers_UrlRequestJobOptions_"></a> CreateUrlRequestJob\(UrlRequest, UrlRequestJobOptions\)
 
 Creates a new <xref href="DotNetBrowser.Net.UrlRequestJob" data-throw-if-not-resolved="false"></xref> instance with the given <code class="paramref">options</code>.
@@ -2938,9 +3082,9 @@ The value immediately past the last certificate error code.
 Indicates that a certificate is blocked due to known interception or manipulation.
 
 This value is typically returned when a certificate validation process detects that
-    the certificate has been intercepted or altered by a known intermediary, such as a security appliance or
-    malicious actor. Applications can use this status to identify and respond to potential security
-    threats.
+the certificate has been intercepted or altered by a known intermediary, such as a security appliance or
+malicious actor. Applications can use this status to identify and respond to potential security
+threats.
 
 `CertNameConstraintViolation = -212` 
 

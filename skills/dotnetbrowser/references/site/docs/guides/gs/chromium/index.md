@@ -172,8 +172,42 @@ sudo sysctl -w kernel.unprivileged_userns_clone=1
 echo 'kernel.unprivileged_userns_clone=1' | sudo tee -a /etc/sysctl.d/99-enable-unprivileged-userns.conf
 ```
 
-On Ubuntu 23.10 and later, user namespaces are further restricted by AppArmor. To relax this restriction
-configure the following parameter:
+On Ubuntu 23.10 and later, AppArmor also restricts user namespaces. To allow
+them for the Chromium executable of DotNetBrowser, create the
+`/etc/apparmor.d/dotnetbrowser` file with the following AppArmor profile:
+
+```text
+abi <abi/4.0>,
+include <tunables/global>
+
+profile dotnetbrowser @{HOME}/.local/share/.DotNetBrowser/chromium/*/LinuxX64/chromium flags=(unconfined) {
+  userns,
+}
+```
+
+AppArmor applies the profile by path, so it covers any executable at that
+path. The path matches the
+[default location](https://teamdev.com/dotnetbrowser/docs/guides/gs/chromium/#extraction) of the binaries for
+users whose home directory is in `/home`. In other cases, change the path:
+
+- For a user whose home directory is elsewhere, such as a service account,
+  replace `@{HOME}` with that directory.
+- If you use a different Chromium directory, use its absolute path followed by
+  `/LinuxX64/chromium`.
+- On ARM64, the folder is `LinuxArm64` instead of `LinuxX64`.
+
+Then load the profile:
+
+```bash
+sudo apparmor_parser -r /etc/apparmor.d/dotnetbrowser
+```
+
+To check that the profile is loaded, run `sudo aa-status` and look for
+`dotnetbrowser` in the list. AppArmor loads this profile again at every system
+startup.
+
+If you can't add a profile, you can turn off the restriction instead. This
+allows user namespaces for every program on the machine, not only for Chromium:
 
 ```bash
 sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0

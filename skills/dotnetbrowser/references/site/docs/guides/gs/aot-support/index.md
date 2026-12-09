@@ -204,4 +204,3 @@ With it, publishing reports IL2026 and IL2111 warnings about `Delegate.CreateDel
 
 The trimmer also removes the members of collection types that .NET code doesn't use.
 If JavaScript reads `Count` or other properties of a collection, preserve the collection type, for example with `[DynamicDependency(DynamicallyAccessedMemberTypes.PublicProperties, typeof(List<string>))]`.
-Currently, the same is needed to read or set its elements by index.
