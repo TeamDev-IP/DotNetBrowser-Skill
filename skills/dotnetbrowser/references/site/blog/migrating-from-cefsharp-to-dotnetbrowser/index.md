@@ -871,6 +871,11 @@ console.log("Sum is: " + sum);
 
 
 
+If a .NET method takes long, make it return a `Task<TResult>`. In JavaScript,
+call `ToJsPromise()` on the result and `await` the promise, as you would with
+an injected CefSharp method. Read more about
+[asynchronous methods][guide-async-methods].
+
 Read more about
 calling [.NET from JavaScript in DotNetBrowser][guide-dotnet-from-js].
 
@@ -1589,6 +1594,7 @@ CefSharp to DotNetBrowser a smooth experience.
 [guide-loading-post]: https://teamdev.com/dotnetbrowser/docs/guides/gs/navigation/#loading-url-with-post
 [guide-executing-js]: https://teamdev.com/dotnetbrowser/docs/guides/gs/javascript/#executing-javascript
 [guide-dotnet-from-js]: https://teamdev.com/dotnetbrowser/docs/guides/gs/javascript/#calling-net-from-javascript
+[guide-async-methods]: https://teamdev.com/dotnetbrowser/docs/guides/gs/javascript/#asynchronous-methods
 [guide-client-cert]: https://teamdev.com/dotnetbrowser/docs/guides/gs/authentication/#https-client-certificate
 [guide-proxy-auth]: https://teamdev.com/dotnetbrowser/docs/guides/gs/authentication/#proxy-basic-digest-and-ntlm-authentication
 [guide-cert-verification]: https://teamdev.com/dotnetbrowser/docs/guides/gs/network/#certificate-verification

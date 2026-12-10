@@ -226,7 +226,7 @@ Dim userAgent As String = browser.UserAgent
 
 ## User-Agent Client Hints
 
-You can override the default [User-Agent Client Hints](https://api.dotnetbrowser.dev/4.5.1/api/DotNetBrowser.Profile.IProfile.UserAgentMetadata) string and configure `IBrowser` to use a custom set of values. See the code sample below:
+You can override the default [User-Agent Client Hints](https://teamdev.com/dotnetbrowser/api/4.6.0/api/DotNetBrowser.Profile.IProfile.UserAgentMetadata.html) string and configure `IBrowser` to use a custom set of values. See the code sample below:
 
 **C#**
 ```csharp
@@ -585,95 +585,14 @@ mouse.Released.Raise(releaseEvent)
 
 
 
+For the simplest cases, the `SimulateClick()` extension method of `IMouse` from the `DotNetBrowser.Input.Mouse` namespace raises these events in one call, at a point or at the center of an element. It doesn't let you control the timing or the point inside an element. For that, raise the events yourself.
+
+To simulate a click on an element without mouse input, call `IElement.Click()`. See [Simulating click](https://teamdev.com/dotnetbrowser/docs/guides/gs/dom/#simulating-click) for how it differs from a mouse click.
+
 ## WebRTC screen sharing
 
-Chromium provides built-in functionality that allows sharing entire screen, application window or a web page. By default, DotNetBrowser displays a standard dialog where user can select capture source:
-
-![WebRTC](https://teamdev.com/dotnetbrowser/img/articles/guides/browser/webrtc.webp)
-
-If you do not want to display this dialog, it is possible handle the requests and select the capture source programmatically. For example:
-
-
-**C#**
-```csharp
-browser.Capture.StartSessionHandler = 
-    new Handler<StartSessionParameters, StartSessionResponse>(p =>
-{
-    // Tell the browser instance to start a new capture session and specify the
-    // capture source.
-    return StartSessionResponse.SelectSource(p.Sources.Screens.FirstOrDefault(),
-                                             AudioMode.Ignore);
-});
-```
-
-**VB**
-```vb
-browser.Capture.StartSessionHandler = 
-    New Handler(Of StartSessionParameters, StartSessionResponse)(Function(p)
-        ' Tell the browser instance to start a new capture session and specify the
-        ' capture source.
-    Return StartSessionResponse.SelectSource(p.Sources.Screens.FirstOrDefault(),
-                                            AudioMode.Ignore)
-End Function)
-```
-
-
-
-To programmatically stop the session, use the following approach:
-
-
-**C#**
-```csharp
-// Get all capture sessions of the current browser.
-IReadOnlyList<ISession> sessions = browser.Capture.Sessions;
-foreach (ISession session in sessions)
-{
-    string sourceName = session.Source.Name;
-    bool isActive = session.IsActive;
-
-    // Stop the session.
-    session.Stop();
-}
-```
-
-**VB**
-```vb
-' Get all capture sessions of the current browser.
-Dim sessions As IReadOnlyList(Of ISession) = browser.Capture.Sessions
-For Each session As ISession In sessions
-    Dim sourceName As String = session.Source.Name
-    Dim isActive As Boolean = session.IsActive
-
-    ' Stop the session.
-    session.Stop()
-Next 
-```
-
-
-
-You can also suppress screen sharing requests and standard dialog from being shown. Here is the example:
-
-
-**C#**
-```csharp
-browser.Capture.StartSessionHandler =
-    new Handler<StartSessionParameters, StartSessionResponse>(p =>
-{
-    // Cancel the sharing action.
-    return StartSessionResponse.Cancel();
-});
-```
-
-**VB**
-```vb
-browser.Capture.StartSessionHandler = 
-    New Handler(Of StartSessionParameters, StartSessionResponse)(Function(p)
-        ' Cancel the sharing action.
-    Return StartSessionResponse.Cancel()
-End Function)
-```
-
-
+Screen sharing is described in the
+[Media guide](https://teamdev.com/dotnetbrowser/docs/guides/gs/media/#screen-sharing).
 
 ## Drag and Drop
 

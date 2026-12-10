@@ -1,6 +1,6 @@
 # DotNetBrowser documentation index
 
-Snapshot of https://teamdev.com/dotnetbrowser/ taken 2026-12-04 for DotNetBrowser 4.5.1. Local files are relative to this file. Entries without a local file exist only online. Links inside the pages point to the live site; see ../lookup.md for how to resolve them to local files.
+Snapshot of https://teamdev.com/dotnetbrowser/ taken 2026-12-09 for DotNetBrowser 4.6.0. Local files are relative to this file. Entries without a local file exist only online. Links inside the pages point to the live site; see ../lookup.md for how to resolve them to local files.
 
 ## Overview
 
@@ -49,7 +49,7 @@ Snapshot of https://teamdev.com/dotnetbrowser/ taken 2026-12-04 for DotNetBrowse
 | Licensing | This guide explains DotNetBrowser licensing types and terms. | docs/guides/licensing/index.md | https://teamdev.com/dotnetbrowser/docs/guides/licensing/index.md |
 | Logging \| Troubleshooting | This guide explains how to configure logging for DotNetBrowser. | docs/guides/troubleshoot/logging/index.md | https://teamdev.com/dotnetbrowser/docs/guides/troubleshoot/logging/index.md |
 | MCP servers | This tutorial explains how to connect MCP servers for AI agents to the embedded browser over the DevTools Protocol. | docs/tutorials/automation/mcp-servers/index.md | https://teamdev.com/dotnetbrowser/docs/tutorials/automation/mcp-servers/index.md |
-| Media | This guide covers media formats, codecs, audio control, cameras, microphones, DRM, and casting. | docs/guides/gs/media/index.md | https://teamdev.com/dotnetbrowser/docs/guides/gs/media/index.md |
+| Media | This guide covers media formats, codecs, audio control, cameras, microphones, DRM, screen sharing, and casting. | docs/guides/gs/media/index.md | https://teamdev.com/dotnetbrowser/docs/guides/gs/media/index.md |
 | Navigation | This guide covers navigation events, loading URLs, filtering requests, and more. | docs/guides/gs/navigation/index.md | https://teamdev.com/dotnetbrowser/docs/guides/gs/navigation/index.md |
 | Network | This guide covers network functionality like proxy, events, authentication, TLS, and more. | docs/guides/gs/network/index.md | https://teamdev.com/dotnetbrowser/docs/guides/gs/network/index.md |
 | No Termination \| Troubleshooting | This guide explains how to properly dispose DotNetBrowser instances to prevent application termination issues. | docs/guides/troubleshoot/no-termination/index.md | https://teamdev.com/dotnetbrowser/docs/guides/troubleshoot/no-termination/index.md |
@@ -96,6 +96,7 @@ Snapshot of https://teamdev.com/dotnetbrowser/ taken 2026-12-04 for DotNetBrowse
 
 | Title | Description | Local file | Live URL |
 |---|---|---|---|
+| DotNetBrowser 4.6.0 | DotNetBrowser 4.6.0 - Deferred intercepted response headers, Chromium 159, Windows, and macOS fixes. | releases/2026/v4-6-0/index.md | https://teamdev.com/dotnetbrowser/releases/2026/v4-6-0/index.md |
 | DotNetBrowser 4.5.1 | DotNetBrowser 4.5.1 - .NET 11, Linux security, and fixes. | releases/2026/v4-5-1/index.md | https://teamdev.com/dotnetbrowser/releases/2026/v4-5-1/index.md |
 | DotNetBrowser 4.5.0 | DotNetBrowser 4.5.0 - Audio capture, Task Manager, macOS sandbox. | releases/2026/v4-5-0/index.md | https://teamdev.com/dotnetbrowser/releases/2026/v4-5-0/index.md |
 | DotNetBrowser 4.4.1 | DotNetBrowser 4.4.1 - Chromium 157.0.8103.51 with 9 security fixes. | releases/2026/v4-4-1/index.md | https://teamdev.com/dotnetbrowser/releases/2026/v4-4-1/index.md |
@@ -137,6 +138,7 @@ Snapshot of https://teamdev.com/dotnetbrowser/ taken 2026-12-04 for DotNetBrowse
 | Migrating from 3.x.x to 4.0.0 | This guide explains migrating from DotNetBrowser 3.x.x to 4.0.0. | migration/from-v3-to-v4/overview/index.md | https://teamdev.com/dotnetbrowser/migration/from-v3-to-v4/overview/index.md |
 | Migrating from 4.0.1 to 4.1.0 | This guide explains migrating from 4.0.1 to 4.1.0. | migration/within-v4/v4-0-1-v4-1-0/index.md | https://teamdev.com/dotnetbrowser/migration/within-v4/v4-0-1-v4-1-0/index.md |
 | Migrating from 4.1.1 to 4.2.0 | This guide explains migrating from 4.1.1 to 4.2.0. | migration/within-v4/v4-1-1-v4-2-0/index.md | https://teamdev.com/dotnetbrowser/migration/within-v4/v4-1-1-v4-2-0/index.md |
+| Migrating from 4.5.1 to 4.6.0 | This guide explains migrating from 4.5.1 to 4.6.0. | migration/within-v4/v4-5-1-v4-6-0/index.md | https://teamdev.com/dotnetbrowser/migration/within-v4/v4-5-1-v4-6-0/index.md |
 | Migrating to 1.7+ | Migrating to 1.7+ | migration/within-v1/v1-7/index.md | https://teamdev.com/dotnetbrowser/migration/within-v1/v1-7/index.md |
 
 ## Blogs

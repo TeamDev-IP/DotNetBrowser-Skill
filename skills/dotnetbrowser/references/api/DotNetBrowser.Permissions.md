@@ -282,13 +282,6 @@ Storage Access API.
 
 
 
-`TopLevelStorageAccess = 26` 
-
-The permission for a top-level document to access unpartitioned cookies via the
-Storage Access API.
-
-
-
 `Unknown = 1` 
 
 The unknown permission type.

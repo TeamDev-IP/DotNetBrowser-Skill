@@ -552,8 +552,10 @@ object, not a JavaScript collection: `Array.isArray()` returns `false`, and
 `length` and `for...of` don't work. To make a JavaScript copy on the JavaScript
 side, call the method that DotNetBrowser adds to the wrapper:
 
-- `ToJsArray()` and `ToJsSet()` for `List<T>`, `HashSet<T>`, and other generic
-  collections with one type argument;
+- `ToJsArray()` and `ToJsSet()` for one-dimensional arrays other than `byte[]`,
+  and for `List<T>`, `HashSet<T>`, and other generic collections with one type
+  argument, including classes that derive from them and the results of LINQ and
+  iterator methods;
 - `ToJsMap()` for `IDictionary<TKey, TValue>` and
   `IReadOnlyDictionary<TKey, TValue>`;
 - `ToJsArrayBuffer()` for `byte[]`.
@@ -565,19 +567,6 @@ For example, if you [injected](#calling-net-from-javascript) a .NET
 const names = window.names.ToJsArray();
 console.log(Array.isArray(names)); // true
 ```
-
-**Important**
-Currently, some .NET collections don't work in JavaScript. An array other than
-`byte[]`, such as `int[]`, has no `ToJsArray()`, and JavaScript can't read its
-elements by index. Calling a .NET method that returns `Dictionary.Keys` or the
-result of some LINQ methods, such as `Select()`, throws an error. A collection
-of a type that isn't generic, such as your class that derives from
-`List<string>`, or the result of an iterator method, has no `ToJsArray()`.
-Return such a collection as a `List<T>`, for example by calling `ToList()`, or
-pass it with `CreateJsArray()`. In a [Native AOT](https://teamdev.com/dotnetbrowser/docs/guides/gs/aot-support/)
-application, `ToJsArray()`, `ToJsSet()`, and `ToJsMap()` throw for collections
-of value types, such as `List<int>`. Pass a list with `CreateJsArray()` there.
-
 
 The complete example is available in our repository:
 [C#](https://github.com/TeamDev-IP/DotNetBrowser-Examples/tree/v4/csharp/console/JavaScriptBridge.Arrays),
@@ -757,14 +746,6 @@ aren't supported: calling a method that returns one throws the
 struct that you define.
 
 **Important**
-Currently, nullable value types, such as `int?`, work only as return values.
-Calling a method that takes such a parameter throws the `No such method` error,
-and setting a property or a field of such a type throws the
-`Type conversion not supported` error. Declare the parameter, property, or field
-with a non-nullable type.
-
-
-**Important**
 Currently, if a .NET method throws an exception, JavaScript catches the string
 "Exception has been thrown by the target of an invocation.", not an `Error`. The
 string doesn't contain the message of your exception. To report an error to
@@ -815,7 +796,7 @@ The page keeps running while the task runs. When the task completes, the promise
 is fulfilled or rejected:
 
 - A `Task<TResult>` that completes successfully fulfills the promise with its
-  result. For a `Task` without a result, see the note below.
+  result. A `Task` without a result fulfills it with `null`.
 - A failed task rejects the promise with the `AggregateException` of the task.
   JavaScript gets a wrapper of the .NET object, not an `Error`, so read
   `e.Message`, not `e.message`. The original exception is in the
@@ -835,22 +816,17 @@ try {
 [injected delegate](#injecting-delegates) returns.
 
 **Important**
-Currently, the promise of a `Task` without a result may never be fulfilled, so
-`await` never returns. This happens, for example, for the task of an `async`
-method that returns `Task`, such as `async Task SaveAsync()`. The same happens
-for a task whose result is `DateTime`, `TimeSpan`, or a struct that you define.
-Return `Task<string>` instead.
+Currently, the promise of a task whose result is `DateTime`, `TimeSpan`, or a
+struct that you define is never fulfilled, so `await` never returns. Return
+`Task<string>` instead.
 
 Currently, if the result of the task is a .NET object, such as an object of your
 class or an array, the promise is rejected with the `No such member: then`
 error. Return a JSON string instead.
 
-Currently, in a [Native AOT](https://teamdev.com/dotnetbrowser/docs/guides/gs/aot-support/) application,
-`ToJsPromise()` throws for a task whose result is a value type, such as
-`Task<int>` or `Task<bool>`, and for the task of an `async` method that returns
-`Task`. Return `Task<string>` there too. The rejection object there has no
-`InnerException`, and its `Message` includes the message of the original
-exception.
+Currently, in a [Native AOT](https://teamdev.com/dotnetbrowser/docs/guides/gs/aot-support/) application, the
+rejection object has no `InnerException`, and its `Message` includes the message
+of the original exception.
 
 
 ### Threads
@@ -866,40 +842,42 @@ non-blocking call, such as `Control.BeginInvoke()` in Windows Forms or
 to update, not the form itself. The page can call every public member of an
 injected object, such as `Close()` of a form, and `GetType()` gives it access to
 .NET reflection, so inject objects only into pages whose content you control.
-Here, the class holds only the label:
+Here, the class holds only the text box:
 
 
 **C#**
-```csharp
-// A class that JavaScript calls. It holds the label, not the form.
-public class StatusBridge
-{
-    private readonly Label statusLabel;
 
-    public StatusBridge(Label statusLabel)
+```csharp
+// A class that JavaScript calls. It holds the text box, not the form.
+public class TextBridge
+{
+    private readonly RichTextBox textBox;
+
+    public TextBridge(RichTextBox textBox)
     {
-        this.statusLabel = statusLabel;
+        this.textBox = textBox;
     }
 
-    public void UpdateStatus(string text)
+    public void UpdateText(string text)
     {
-        statusLabel.BeginInvoke((Action)(() => statusLabel.Text = text));
+        textBox.BeginInvoke((Action)(() => textBox.Text = text));
     }
 }
 ```
 
 **VB**
-```vb
-' A class that JavaScript calls. It holds the label, not the form.
-Public Class StatusBridge
-    Private ReadOnly statusLabel As Label
 
-    Public Sub New(statusLabel As Label)
-        Me.statusLabel = statusLabel
+```vb
+' A class that JavaScript calls. It holds the text box, not the form.
+Public Class TextBridge
+    Private ReadOnly textBox As RichTextBox
+
+    Public Sub New(textBox As RichTextBox)
+        Me.textBox = textBox
     End Sub
 
-    Public Sub UpdateStatus(text As String)
-        statusLabel.BeginInvoke(New Action(Sub() statusLabel.Text = text))
+    Public Sub UpdateText(text As String)
+        textBox.BeginInvoke(New Action(Sub() textBox.Text = text))
     End Sub
 End Class
 ```
@@ -926,38 +904,58 @@ By default, JavaScript uses the names of .NET members as they are, for example
 when it passes a .NET object to JavaScript, so set the handler before you inject
 the object.
 
-Convert only the members of your own types:
+Convert only the members of your own types, such as `Person` here. The handler
+is also called for the members of the .NET types that your objects hold, such
+as a dictionary, and converting them renames members such as `Count` to `count`:
 
 
 **C#**
+
 ```csharp
+// Convert only the members of Person, not of the .NET types
+// it holds, such as Dictionary.
 browser.ConvertJsNameHandler =
     new Handler<ConvertJsNameParameters, ConvertJsNameResponse>(p =>
-        p.MemberInfo.DeclaringType == typeof(MyObject)
-            ? ConvertJsNameResponse.CamelCase
-            : ConvertJsNameResponse.NoConversion);
+    {
+        if (p.MemberInfo.DeclaringType != typeof(Person))
+        {
+            return ConvertJsNameResponse.NoConversion;
+        }
+
+        if (p.MemberInfo.Name == nameof(Person.Age))
+        {
+            return ConvertJsNameResponse.ConvertTo("FullYears");
+        }
+
+        return ConvertJsNameResponse.CamelCase;
+    });
 ```
 
 **VB**
+
 ```vb
+' Convert only the members of Person, not of the .NET types
+' it holds, such as Dictionary.
 browser.ConvertJsNameHandler =
     New Handler(Of ConvertJsNameParameters, ConvertJsNameResponse)(
-        Function(p) If(p.MemberInfo.DeclaringType Is GetType(MyObject),
-                       ConvertJsNameResponse.CamelCase,
-                       ConvertJsNameResponse.NoConversion))
+        Function(p)
+            If p.MemberInfo.DeclaringType IsNot GetType(Person) Then
+                Return ConvertJsNameResponse.NoConversion
+            End If
+
+            If p.MemberInfo.Name = NameOf(Person.Age) Then
+                Return ConvertJsNameResponse.ConvertTo("FullYears")
+            End If
+
+            Return ConvertJsNameResponse.CamelCase
+        End Function)
 ```
 
 
 
-With this handler, JavaScript calls `window.MyObject.sayHelloTo('John')`. To
-give a member a name of your choice, return `ConvertJsNameResponse.ConvertTo()`.
-
-**Important**
-Currently, the handler is also called for the members of delegates that you
-pass to JavaScript, including the callbacks of `IJsPromise.Then()`.
-Renaming those members breaks the delegates: JavaScript can't call them, and
-the callbacks are never called.
-
+With this handler, the page uses `fullName`, `walk()`, and `FullYears` instead
+of `FullName`, `Walk()`, and `Age`. To give a member a name of your choice, as
+the handler does for `Age`, return `ConvertJsNameResponse.ConvertTo()`.
 
 The complete example is available in our repository:
 [C#](https://github.com/TeamDev-IP/DotNetBrowser-Examples/tree/v4/csharp/console/JavaScriptBridge.NameConverter),
@@ -973,6 +971,7 @@ Chromium in that frame. The class doesn't need the `ComVisible` attribute:
 
 
 **C#**
+
 ```csharp
 // ObjectForScripting is your class with the methods that the page calls.
 browser.InjectJsHandler = new Handler<InjectJsParameters>(args =>
@@ -992,6 +991,7 @@ browser.InjectJsHandler = new Handler<InjectJsParameters>(args =>
 ```
 
 **VB**
+
 ```vb
 ' ObjectForScripting is your class with the methods that the page calls.
 browser.InjectJsHandler = New Handler(Of InjectJsParameters)(Sub(args)

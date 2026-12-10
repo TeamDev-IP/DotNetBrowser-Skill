@@ -445,7 +445,7 @@ the form boundary plus each part's `Content-Disposition` and
 `Content-Type`.
 
 You can override the default headers and add more in the
-<a href="https://api.dotnetbrowser.dev/4.5.1/api/DotNetBrowser.Navigation.LoadUrlParameters.HttpHeaders.html#DotNetBrowser_Navigation_LoadUrlParameters_HttpHeaders">
+<a href="https://teamdev.com/dotnetbrowser/api/4.6.0/api/DotNetBrowser.Navigation.LoadUrlParameters.HttpHeaders.html#DotNetBrowser_Navigation_LoadUrlParameters_HttpHeaders">
 HttpHeaders</a>
 parameter.
 
@@ -1069,11 +1069,9 @@ WebView2 to DotNetBrowser and cover the following advanced topics:
 [dll]: https://teamdev.com/dotnetbrowser/docs/guides/installation/zip/
 [vsix]: https://teamdev.com/dotnetbrowser/docs/guides/installation/vsix/
 [navigation-guide]: https://teamdev.com/dotnetbrowser/docs/guides/gs/navigation/#navigation-events
-[http-headers]: https://api.dotnetbrowser.dev/3.3.1/api/DotNetBrowser.Navigation.LoadUrlParameters.HttpHeaders/#DotNetBrowser_Navigation_LoadUrlParameters_HttpHeaders
 [when-execute-js]: https://teamdev.com/dotnetbrowser/blog/from-webview2-to-dotnetbrowser-part-1/#when-to-start-executing-javascript
 [js-guide]: https://teamdev.com/dotnetbrowser/docs/guides/gs/javascript/
 [js-guide-exec]: https://teamdev.com/dotnetbrowser/docs/guides/gs/javascript/#executing-javascript
 [scheme-guide]: https://teamdev.com/dotnetbrowser/docs/guides/gs/engine/#intercept-request-per-uri-scheme
 [dom-guide]: https://teamdev.com/dotnetbrowser/docs/guides/gs/dom/
 [dialogs-guide]: https://teamdev.com/dotnetbrowser/docs/guides/gs/dialogs/
-[support]: https://teamdev.com/dotnetbrowser/blog/dotnetbrowser-or-webview2/#fixes-features-and-assistance

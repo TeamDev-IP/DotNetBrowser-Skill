@@ -396,6 +396,341 @@ engine.Profiles.Default.Permissions.RequestPermissionHandler =
 
 
 
+## Screen sharing
+
+A web page starts screen sharing with
+`navigator.mediaDevices.getDisplayMedia()`. The page gets a video stream of a
+screen, an application window, or a browser, and usually sends it to another
+peer over WebRTC. This is different from [casting](#casting), which sends
+media to another device. It is also different from
+[capturing audio](#capturing-audio), which gives the audio of a browser to
+your .NET code.
+
+### Default behavior
+
+If the browser is shown in a `BrowserView`, DotNetBrowser displays the standard
+dialog where the user selects what to share:
+
+![The screen sharing dialog](https://teamdev.com/dotnetbrowser/img/articles/guides/media/screen-sharing-dialog.webp)
+
+The dialog is shown in the off-screen rendering mode too. If the browser has no
+view, DotNetBrowser cancels the request.
+
+### Selecting the source in code
+
+To select the source in code, handle the requests with `StartSessionHandler`.
+The handler is invoked on a background thread. It can wait for the user, for
+example while your own picker is open, and it must always return a response.
+
+`StartSessionParameters.Sources` contains everything the page can share:
+
+* `Screens` are the displays.
+* `ApplicationWindows` are the windows of the running applications.
+* `Browsers` are the browsers of the same engine and profile, including the one
+  that sent the request.
+
+A `Source` you select must come from the `Sources` of the current request. On
+macOS and on Linux with Wayland, the lists above can be empty or contain
+placeholders. See [Platform notes](#platform-notes).
+
+This handler shares the first screen:
+
+
+**C#**
+```csharp
+browser.Capture.StartSessionHandler =
+    new Handler<StartSessionParameters, StartSessionResponse>(p =>
+    {
+        Source screen = p.Sources.Screens.FirstOrDefault();
+        if (screen == null)
+        {
+            return StartSessionResponse.Cancel();
+        }
+        return StartSessionResponse.SelectSource(screen, AudioMode.Ignore);
+    });
+```
+
+**VB**
+```vb
+browser.Capture.StartSessionHandler =
+    New Handler(Of StartSessionParameters, StartSessionResponse)(Function(p)
+        Dim screen As Source = p.Sources.Screens.FirstOrDefault()
+        If screen Is Nothing Then
+            Return StartSessionResponse.Cancel()
+        End If
+        Return StartSessionResponse.SelectSource(screen, AudioMode.Ignore)
+    End Function)
+```
+
+
+
+If the handler throws an exception, the request is canceled, and the page gets
+a `NotAllowedError`.
+
+If the handler selects a source without asking the user, the standard dialog
+isn't shown, and the user doesn't confirm what is shared. The page can also
+start sharing without any user action, such as a click. Select a source without
+asking the user only for pages you trust. For any other page, let the user
+choose, or cancel the request.
+
+The parameters also tell you who is asking. `Url` is the origin that requests
+the capture, such as `https://meet.example.com/`, not the full page URL. `Frame`
+is the frame that called `getDisplayMedia()`. This handler shares the screen
+with one trusted site and shows the standard dialog for any other:
+
+
+**C#**
+```csharp
+browser.Capture.StartSessionHandler =
+    new Handler<StartSessionParameters, StartSessionResponse>(p =>
+    {
+        Source screen = p.Sources.Screens.FirstOrDefault();
+        if (p.Url == "https://meet.example.com/" && screen != null)
+        {
+            return StartSessionResponse.SelectSource(screen, AudioMode.Ignore);
+        }
+        return StartSessionResponse.ShowSelectSourceDialog();
+    });
+```
+
+**VB**
+```vb
+browser.Capture.StartSessionHandler =
+    New Handler(Of StartSessionParameters, StartSessionResponse)(Function(p)
+        Dim screen As Source = p.Sources.Screens.FirstOrDefault()
+        If p.Url = "https://meet.example.com/" AndAlso screen IsNot Nothing Then
+            Return StartSessionResponse.SelectSource(screen, AudioMode.Ignore)
+        End If
+        Return StartSessionResponse.ShowSelectSourceDialog()
+    End Function)
+```
+
+
+
+`ShowSelectSourceDialog()` works only for a browser shown in a `BrowserView`.
+For a browser without a view, select a source or cancel the request. If the
+handler returns `ShowSelectSourceDialog()` for such a browser, the page gets a
+`NotAllowedError`.
+
+To reject the request, return `StartSessionResponse.Cancel()`. The page then
+gets a `NotAllowedError`.
+
+### Building a custom source picker
+
+Instead of the standard dialog, you can show your own list of sources. Each
+`Source` has a `Name`, a `Type`, and a `Thumbnail`. The thumbnail of a browser
+is only an icon, so show the browser by its name, which is the page title.
+
+Create the thumbnail images and your picker window on the UI thread. To convert
+a thumbnail, use the `ToBitmapSource()` extension method from
+`DotNetBrowser.Wpf` in WPF, or `ToBitmap()` from `DotNetBrowser.WinForms` in
+Windows Forms. A thumbnail can be empty, and converting an empty thumbnail
+throws an exception, so check its `Size` first. This WPF code lists the sources:
+
+
+**C#**
+```csharp
+// In a WPF handler, p is the StartSessionParameters of the request.
+IEnumerable<Source> sources = p.Sources.Screens
+    .Concat(p.Sources.ApplicationWindows)
+    .Concat(p.Sources.Browsers);
+Application.Current.Dispatcher.Invoke(() =>
+{
+    foreach (Source source in sources)
+    {
+        // For an empty thumbnail, use null and show a placeholder.
+        BitmapSource thumbnail = source.Thumbnail.Size.IsEmpty
+            ? null
+            : source.Thumbnail.ToBitmapSource();
+        // Add the source name and the thumbnail to your list.
+    }
+});
+```
+
+**VB**
+```vb
+' In a WPF handler, p is the StartSessionParameters of the request.
+Dim sources As IEnumerable(Of Source) = p.Sources.Screens.
+    Concat(p.Sources.ApplicationWindows).
+    Concat(p.Sources.Browsers)
+Application.Current.Dispatcher.Invoke(Sub()
+    For Each source As Source In sources
+        ' For an empty thumbnail, use Nothing and show a placeholder.
+        Dim thumbnail As BitmapSource = If(source.Thumbnail.Size.IsEmpty,
+            Nothing, source.Thumbnail.ToBitmapSource())
+        ' Add the source name and the thumbnail to your list.
+    Next
+End Sub)
+```
+
+
+
+When the user chooses, return `StartSessionResponse.SelectSource()` with the
+chosen `Source`. The complete WPF example with a custom picker is available in
+our repository:
+[C#](https://github.com/TeamDev-IP/DotNetBrowser-Examples/tree/v4/csharp/screen-sharing).
+
+### Sharing another browser
+
+To share the contents of another browser, pass the `IBrowser` to
+`SelectSource()` instead of a `Source`. Both browsers must be created by the
+same engine. Otherwise, the page gets a `NotAllowedError`.
+
+
+**C#**
+```csharp
+IBrowser slides = engine.Profiles.Default.CreateBrowser();
+slides.Size = new Size(1280, 720);
+slides.Navigation.LoadUrl("https://example.com/slides");
+
+browser.Capture.StartSessionHandler =
+    new Handler<StartSessionParameters, StartSessionResponse>(p =>
+        StartSessionResponse.SelectSource(slides, AudioMode.Ignore));
+```
+
+**VB**
+```vb
+Dim slides As IBrowser = engine.Profiles.Default.CreateBrowser()
+slides.Size = New Size(1280, 720)
+slides.Navigation.LoadUrl("https://example.com/slides")
+
+browser.Capture.StartSessionHandler =
+    New Handler(Of StartSessionParameters, StartSessionResponse)(Function(p)
+        Return StartSessionResponse.SelectSource(slides, AudioMode.Ignore)
+    End Function)
+```
+
+
+
+### Sharing audio
+
+The page asks for audio with `getDisplayMedia({ video: true, audio: true })`.
+`StartSessionParameters.AudioMode` tells you whether it did. To share the audio,
+pass `AudioMode.Capture`; to share the video only, pass `AudioMode.Ignore`.
+
+`AudioMode.Capture` has no effect if the page didn't ask for audio. In the
+handler, this response shares the audio whenever the page asks for it:
+
+
+**C#**
+```csharp
+return StartSessionResponse.SelectSource(screen, p.AudioMode);
+```
+
+**VB**
+```vb
+Return StartSessionResponse.SelectSource(screen, p.AudioMode)
+```
+
+
+
+On Windows and macOS, a shared screen or window gives the page the system audio.
+On Linux, a shared screen or window gives no audio.
+
+On Windows, a shared browser gives the page the audio of that browser. Starting
+with DotNetBrowser 4.3.3, a shared browser gives the page its audio on macOS and
+Linux too.
+
+### Hiding the sharing notification
+
+While a screen or a window is being shared, Chromium shows a small notification
+window saying so. To hide it, pass `NotificationVisibility.Hide` in the
+handler's response:
+
+
+**C#**
+```csharp
+return StartSessionResponse.SelectSource(screen, AudioMode.Ignore,
+                                         NotificationVisibility.Hide);
+```
+
+**VB**
+```vb
+Return StartSessionResponse.SelectSource(screen, AudioMode.Ignore,
+                                         NotificationVisibility.Hide)
+```
+
+
+
+If you hide the notification, show the user in your own UI that the screen is
+being shared.
+
+### Session events
+
+When a session starts, `ICapture.SessionStarted` gives you the `ISession`, and
+its `Source` tells you what is shared. To stop sharing, call `ISession.Stop()`.
+The page's video track ends, and the session raises `Stopped`:
+
+
+**C#**
+```csharp
+ISession session = null;
+browser.Capture.SessionStarted += (s, e) =>
+{
+    session = e.Session;
+    Console.WriteLine($"Sharing {e.Session.Source.Name}");
+    e.Session.Stopped += (s2, e2) =>
+    {
+        Console.WriteLine($"Stopped sharing {e2.Session.Source.Name}");
+        if (session == e.Session)
+        {
+            session = null;
+        }
+    };
+};
+
+// Stop the latest session when the user clicks Stop in your UI.
+stopButton.Click += (s, e) => session?.Stop();
+```
+
+**VB**
+```vb
+Dim session As ISession = Nothing
+AddHandler browser.Capture.SessionStarted, Sub(s, e)
+    session = e.Session
+    Console.WriteLine($"Sharing {e.Session.Source.Name}")
+    AddHandler e.Session.Stopped, Sub(s2, e2)
+        Console.WriteLine($"Stopped sharing {e2.Session.Source.Name}")
+        If session Is e.Session Then
+            session = Nothing
+        End If
+    End Sub
+End Sub
+
+' Stop the latest session when the user clicks Stop in your UI.
+AddHandler stopButton.Click, Sub(s, e) session?.Stop()
+```
+
+
+
+The session also raises `Stopped` when sharing ends another way, for example
+when the user clicks **Stop sharing** in the notification, the page stops its
+video track, or the page is reloaded.
+
+`SessionStarted` and `Stopped` are raised on a background thread. To update your
+UI from these handlers, use the dispatcher.
+
+A page can run several sessions at once, for example a screen and a browser.
+`SessionStarted` is raised once for each session, and each session raises its
+own `Stopped` event. `ICapture.Sessions` contains the sessions that haven't
+stopped yet.
+
+### Platform notes
+
+On macOS, to share a screen or a window, the user must allow screen recording
+for your application in **System Settings** > **Privacy & Security**. Without
+the permission, `Screens` and `ApplicationWindows` are empty. Sharing another
+browser doesn't need the permission.
+
+On Linux with Wayland, the operating system handles screen capturing. In
+`Sources`, the handler gets one screen and one window. They are placeholders:
+the window has no name, and the thumbnails are empty.
+
+On Wayland, the handler chooses only whether to share a screen or a window, and
+the system dialog then asks the user which one. The session starts after the
+user chooses. If the user cancels the system dialog, the page gets a
+`NotAllowedError`. Sharing another browser doesn't need the system dialog.
+
 ## Casting
 
 Chromium has built-in functionality that allows casting media content to devices supporting different wireless

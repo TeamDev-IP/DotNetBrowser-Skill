@@ -1,6 +1,6 @@
 # DotNetBrowser API index
 
-DotNetBrowser 4.5.1, generated 2026-12-04. 596 types in 93 namespaces. Each namespace is one file: a list of its types, then every type with all of its members. Find the type below and read only the lines from the last column: `<Namespace>.md:<first>-<last>` is lines `<first>` to `<last>` of `<Namespace>.md`.
+DotNetBrowser 4.6.0, generated 2026-12-09. 597 types in 93 namespaces. Each namespace is one file: a list of its types, then every type with all of its members. Find the type below and read only the lines from the last column: `<Namespace>.md:<first>-<last>` is lines `<first>` to `<last>` of `<Namespace>.md`.
 
 ## DotNetBrowser
 
@@ -476,13 +476,13 @@ DotNetBrowser 4.5.1, generated 2026-12-04. 596 types in 93 namespaces. Each name
 
 | Type | Summary | File and lines |
 |---|---|---|
-| `IXPathResult` | Represents the result of the XPath expression evaluation. | DotNetBrowser.Dom.XPath.md:79-177 |
+| `IXPathResult` | Represents the result of the XPath expression evaluation. | DotNetBrowser.Dom.XPath.md:79-214 |
 
 ### Enums
 
 | Type | Summary | File and lines |
 |---|---|---|
-| `XPathResultType` | Represents the XPath result types. | DotNetBrowser.Dom.XPath.md:179-253 |
+| `XPathResultType` | Represents the XPath result types. | DotNetBrowser.Dom.XPath.md:216-290 |
 
 ## DotNetBrowser.Downloads
 
@@ -994,39 +994,40 @@ DotNetBrowser 4.5.1, generated 2026-12-04. 596 types in 93 namespaces. Each name
 
 | Type | Summary | File and lines |
 |---|---|---|
-| `BytesData` | The upload data as bytes. Can be empty if the form doesn't contain any data. | DotNetBrowser.Net.md:120-202 |
-| `FileValue` |  | DotNetBrowser.Net.md:204-342 |
-| `FormData` | The list of key-value pairs each representing a segment of a form data. Can be empty if the form doesn't contain any data. | DotNetBrowser.Net.md:344-404 |
-| `HostPortPair` | A host/port pair of the URI. | DotNetBrowser.Net.md:406-501 |
-| `HttpHeader` |  | DotNetBrowser.Net.md:503-574 |
-| `MimeType` | The MIME type. | DotNetBrowser.Net.md:576-814 |
-| `MultipartFormData` | The list of key-value pairs each representing a segment of a multi-part form data. Can be empty if the form doesn't contain any data. | DotNetBrowser.Net.md:816-876 |
-| `MultipartFormDataKeyValuePair` | A key-value pair that represents a segment of a multi-part form data. Can contain values corresponding a form field content, an upload file content, etc. | DotNetBrowser.Net.md:878-1000 |
-| `Scheme` | The scheme component of a URL. | DotNetBrowser.Net.md:1002-1110 |
-| `TextData` | The upload data of the text/plain content type. | DotNetBrowser.Net.md:1112-1193 |
-| `UploadData` | The base class for all upload data. | DotNetBrowser.Net.md:1195-1230 |
-| `UrlRequest` | Represents the URL request received from the Chromium engine. | DotNetBrowser.Net.md:1232-1370 |
-| `UrlRequestJob` | The URL request job for the intercepted URL request, which allows you to provide the response data for this URL request. | DotNetBrowser.Net.md:1372-1604 |
-| `UrlRequestJobExtensions` | Provides extension methods for `UrlRequestJob`. | DotNetBrowser.Net.md:1606-1725 |
+| `BytesData` | The upload data as bytes. Can be empty if the form doesn't contain any data. | DotNetBrowser.Net.md:124-206 |
+| `DeferredUrlRequestJob` | An intercepted URL request that waits for its HTTP status code and response headers. | DotNetBrowser.Net.md:208-309 |
+| `FileValue` |  | DotNetBrowser.Net.md:311-449 |
+| `FormData` | The list of key-value pairs each representing a segment of a form data. Can be empty if the form doesn't contain any data. | DotNetBrowser.Net.md:451-511 |
+| `HostPortPair` | A host/port pair of the URI. | DotNetBrowser.Net.md:513-608 |
+| `HttpHeader` |  | DotNetBrowser.Net.md:610-681 |
+| `MimeType` | The MIME type. | DotNetBrowser.Net.md:683-921 |
+| `MultipartFormData` | The list of key-value pairs each representing a segment of a multi-part form data. Can be empty if the form doesn't contain any data. | DotNetBrowser.Net.md:923-983 |
+| `MultipartFormDataKeyValuePair` | A key-value pair that represents a segment of a multi-part form data. Can contain values corresponding a form field content, an upload file content, etc. | DotNetBrowser.Net.md:985-1107 |
+| `Scheme` | The scheme component of a URL. | DotNetBrowser.Net.md:1109-1217 |
+| `TextData` | The upload data of the text/plain content type. | DotNetBrowser.Net.md:1219-1300 |
+| `UploadData` | The base class for all upload data. | DotNetBrowser.Net.md:1302-1337 |
+| `UrlRequest` | Represents the URL request received from the Chromium engine. | DotNetBrowser.Net.md:1339-1477 |
+| `UrlRequestJob` | The URL request job for the intercepted URL request, which allows you to provide the response data for this URL request. | DotNetBrowser.Net.md:1479-1711 |
+| `UrlRequestJobExtensions` | Provides extension methods for `UrlRequestJob`. | DotNetBrowser.Net.md:1713-1832 |
 
 ### Interfaces
 
 | Type | Summary | File and lines |
 |---|---|---|
-| `IFileValue` | File data. | DotNetBrowser.Net.md:1727-1804 |
-| `IHttpAuthPreferences` | The HTTP authorization preferences. | DotNetBrowser.Net.md:1806-1855 |
-| `IHttpHeader` | Represents the single HTTP header with all its values. | DotNetBrowser.Net.md:1857-1892 |
-| `INetwork` | Allows access and modifying to the network-level activities. | DotNetBrowser.Net.md:1894-2519 |
-| `IUploadData` | The upload data associated with a `UrlRequest`. The upload data can be in the `text/plain`, `application/x-www-form-urlencoded`, or `multipart/form-data` format.The upload data type depends on the ... | DotNetBrowser.Net.md:2521-2534 |
-| `IUploadData<T>` | The upload data associated with a `UrlRequest`. The upload data can be in the `text/plain`, `application/x-www-form-urlencoded`, or `multipart/form-data` format.The upload data type depends on the ... | DotNetBrowser.Net.md:2536-2573 |
+| `IFileValue` | File data. | DotNetBrowser.Net.md:1834-1911 |
+| `IHttpAuthPreferences` | The HTTP authorization preferences. | DotNetBrowser.Net.md:1913-1962 |
+| `IHttpHeader` | Represents the single HTTP header with all its values. | DotNetBrowser.Net.md:1964-1999 |
+| `INetwork` | Allows access and modifying to the network-level activities. | DotNetBrowser.Net.md:2001-2663 |
+| `IUploadData` | The upload data associated with a `UrlRequest`. The upload data can be in the `text/plain`, `application/x-www-form-urlencoded`, or `multipart/form-data` format.The upload data type depends on the ... | DotNetBrowser.Net.md:2665-2678 |
+| `IUploadData<T>` | The upload data associated with a `UrlRequest`. The upload data can be in the `text/plain`, `application/x-www-form-urlencoded`, or `multipart/form-data` format.The upload data type depends on the ... | DotNetBrowser.Net.md:2680-2717 |
 
 ### Enums
 
 | Type | Summary | File and lines |
 |---|---|---|
-| `NetError` | The network errors. | DotNetBrowser.Net.md:2575-4242 |
-| `RequestStatus` | The status of a URL request. | DotNetBrowser.Net.md:4244-4284 |
-| `SslVersion` | The supported SSL connection versions. | DotNetBrowser.Net.md:4286-4343 |
+| `NetError` | The network errors. | DotNetBrowser.Net.md:2719-4386 |
+| `RequestStatus` | The status of a URL request. | DotNetBrowser.Net.md:4388-4428 |
+| `SslVersion` | The supported SSL connection versions. | DotNetBrowser.Net.md:4430-4487 |
 
 ## DotNetBrowser.Net.Certificates
 
@@ -1080,26 +1081,26 @@ DotNetBrowser 4.5.1, generated 2026-12-04. 596 types in 93 namespaces. Each name
 | `CanSetCookieParameters` | The parameters of the `CanSetCookieHandler`. | DotNetBrowser.Net.Handlers.md:525-576 |
 | `CanSetCookieResponse` | A response for the `CanSetCookieHandler`. | DotNetBrowser.Net.Handlers.md:578-634 |
 | `InterceptRequestParameters` | The parameters of the scheme handler. | DotNetBrowser.Net.Handlers.md:636-689 |
-| `InterceptRequestResponse` | A response for the scheme handler. | DotNetBrowser.Net.Handlers.md:691-755 |
-| `NetworkParameters` | The base class for `INetwork`-related handlers parameters. | DotNetBrowser.Net.Handlers.md:757-804 |
-| `ReceiveHeadersParameters` | The parameters of the `ReceiveHeadersHandler`. | DotNetBrowser.Net.Handlers.md:806-911 |
-| `ReceiveHeadersResponse` | The response for the `ReceiveHeadersHandler`. | DotNetBrowser.Net.Handlers.md:913-988 |
-| `SendUploadDataParameters` | The parameters of the `SendUploadDataHandler`. | DotNetBrowser.Net.Handlers.md:990-1035 |
-| `SendUploadDataResponse` | The response for the `SendUploadDataHandler`. | DotNetBrowser.Net.Handlers.md:1037-1179 |
-| `SendUrlRequestParameters` | The parameters of the `SendUrlRequestHandler`. | DotNetBrowser.Net.Handlers.md:1181-1222 |
-| `SendUrlRequestResponse` | A response of the `SendUrlRequestHandler`. | DotNetBrowser.Net.Handlers.md:1224-1317 |
-| `StartTransactionParameters` | The parameters of the `StartTransactionHandler`. | DotNetBrowser.Net.Handlers.md:1319-1360 |
-| `StartTransactionResponse` | A response for the `StartTransactionHandler`. | DotNetBrowser.Net.Handlers.md:1362-1439 |
-| `UrlRequestJobOptions` | The options needed to create the `UrlRequestJob`. | DotNetBrowser.Net.Handlers.md:1441-1490 |
-| `UrlRequestParameters` | The base class for all the `INetwork`-related handlers parameters containing `UrlRequest`. | DotNetBrowser.Net.Handlers.md:1492-1541 |
-| `VerifyCertificateParameters` | The parameters of the `VerifyCertificateHandler`. | DotNetBrowser.Net.Handlers.md:1543-1610 |
-| `VerifyCertificateResponse` | A response for the `VerifyCertificateHandler` | DotNetBrowser.Net.Handlers.md:1612-1738 |
+| `InterceptRequestResponse` | A response for the scheme handler. | DotNetBrowser.Net.Handlers.md:691-789 |
+| `NetworkParameters` | The base class for `INetwork`-related handlers parameters. | DotNetBrowser.Net.Handlers.md:791-838 |
+| `ReceiveHeadersParameters` | The parameters of the `ReceiveHeadersHandler`. | DotNetBrowser.Net.Handlers.md:840-945 |
+| `ReceiveHeadersResponse` | The response for the `ReceiveHeadersHandler`. | DotNetBrowser.Net.Handlers.md:947-1022 |
+| `SendUploadDataParameters` | The parameters of the `SendUploadDataHandler`. | DotNetBrowser.Net.Handlers.md:1024-1069 |
+| `SendUploadDataResponse` | The response for the `SendUploadDataHandler`. | DotNetBrowser.Net.Handlers.md:1071-1213 |
+| `SendUrlRequestParameters` | The parameters of the `SendUrlRequestHandler`. | DotNetBrowser.Net.Handlers.md:1215-1256 |
+| `SendUrlRequestResponse` | A response of the `SendUrlRequestHandler`. | DotNetBrowser.Net.Handlers.md:1258-1351 |
+| `StartTransactionParameters` | The parameters of the `StartTransactionHandler`. | DotNetBrowser.Net.Handlers.md:1353-1394 |
+| `StartTransactionResponse` | A response for the `StartTransactionHandler`. | DotNetBrowser.Net.Handlers.md:1396-1473 |
+| `UrlRequestJobOptions` | The options needed to create the `UrlRequestJob`. | DotNetBrowser.Net.Handlers.md:1475-1524 |
+| `UrlRequestParameters` | The base class for all the `INetwork`-related handlers parameters containing `UrlRequest`. | DotNetBrowser.Net.Handlers.md:1526-1575 |
+| `VerifyCertificateParameters` | The parameters of the `VerifyCertificateHandler`. | DotNetBrowser.Net.Handlers.md:1577-1644 |
+| `VerifyCertificateResponse` | A response for the `VerifyCertificateHandler` | DotNetBrowser.Net.Handlers.md:1646-1772 |
 
 ### Enums
 
 | Type | Summary | File and lines |
 |---|---|---|
-| `ResourceType` | The type of the resource being loaded. | DotNetBrowser.Net.Handlers.md:1740-1875 |
+| `ResourceType` | The type of the resource being loaded. | DotNetBrowser.Net.Handlers.md:1774-1909 |
 
 ## DotNetBrowser.Net.Proxy
 
@@ -1166,7 +1167,7 @@ DotNetBrowser 4.5.1, generated 2026-12-04. 596 types in 93 namespaces. Each name
 
 | Type | Summary | File and lines |
 |---|---|---|
-| `PermissionType` | Represents the permission types. | DotNetBrowser.Permissions.md:92-328 |
+| `PermissionType` | Represents the permission types. | DotNetBrowser.Permissions.md:92-321 |
 
 ## DotNetBrowser.Permissions.Handlers
 

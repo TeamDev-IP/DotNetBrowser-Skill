@@ -1,8 +1,8 @@
-<!-- Excerpt of https://teamdev.com/llms.txt (DotNetBrowser section), fetched 2026-12-04. -->
+<!-- Excerpt of https://teamdev.com/llms.txt (DotNetBrowser section), fetched 2026-12-09. -->
 
 ## DotNetBrowser
 
-Current version: 4.5.1. Chromium build: 158.0.8127.108. Release date: 2026-12-04.
+Current version: 4.6.0. Chromium build: 159.0.8154.59. Release date: 2026-12-09.
 
 - [DotNetBrowser | .NET web browser for WPF, Avalonia UI, and WinForms apps](https://teamdev.com/dotnetbrowser/): Add Chromium web browser to your .NET app. Display modern web pages in WPF,  Avalonia UI, WinUI 3, and WinForms. Work with DOM, JS, network, printing, etc.
 
@@ -45,7 +45,7 @@ Current version: 4.5.1. Chromium build: 158.0.8127.108. Release date: 2026-12-04
 - [Licensing](https://teamdev.com/dotnetbrowser/docs/guides/licensing/index.md): This guide explains DotNetBrowser licensing types and terms.
 - [Logging | Troubleshooting](https://teamdev.com/dotnetbrowser/docs/guides/troubleshoot/logging/index.md): This guide explains how to configure logging for DotNetBrowser.
 - [MCP servers](https://teamdev.com/dotnetbrowser/docs/tutorials/automation/mcp-servers/index.md): This tutorial explains how to connect MCP servers for AI agents to the embedded browser over the DevTools Protocol.
-- [Media](https://teamdev.com/dotnetbrowser/docs/guides/gs/media/index.md): This guide covers media formats, codecs, audio control, cameras, microphones, DRM, and casting.
+- [Media](https://teamdev.com/dotnetbrowser/docs/guides/gs/media/index.md): This guide covers media formats, codecs, audio control, cameras, microphones, DRM, screen sharing, and casting.
 - [Navigation](https://teamdev.com/dotnetbrowser/docs/guides/gs/navigation/index.md): This guide covers navigation events, loading URLs, filtering requests, and more.
 - [Network](https://teamdev.com/dotnetbrowser/docs/guides/gs/network/index.md): This guide covers network functionality like proxy, events, authentication, TLS, and more.
 - [No Termination | Troubleshooting](https://teamdev.com/dotnetbrowser/docs/guides/troubleshoot/no-termination/index.md): This guide explains how to properly dispose DotNetBrowser instances to prevent application termination issues.
@@ -90,6 +90,7 @@ Current version: 4.5.1. Chromium build: 158.0.8127.108. Release date: 2026-12-04
 
 ### Releases
 
+- [DotNetBrowser 4.6.0](https://teamdev.com/dotnetbrowser/releases/2026/v4-6-0/index.md): DotNetBrowser 4.6.0 - Deferred intercepted response headers, Chromium 159, Windows, and macOS fixes.
 - [DotNetBrowser 4.5.1](https://teamdev.com/dotnetbrowser/releases/2026/v4-5-1/index.md): DotNetBrowser 4.5.1 - .NET 11, Linux security, and fixes.
 - [DotNetBrowser 4.5.0](https://teamdev.com/dotnetbrowser/releases/2026/v4-5-0/index.md): DotNetBrowser 4.5.0 - Audio capture, Task Manager, macOS sandbox.
 - [DotNetBrowser 4.4.1](https://teamdev.com/dotnetbrowser/releases/2026/v4-4-1/index.md): DotNetBrowser 4.4.1 - Chromium 157.0.8103.51 with 9 security fixes.
@@ -129,6 +130,7 @@ Current version: 4.5.1. Chromium build: 158.0.8127.108. Release date: 2026-12-04
 - [Migrating from 3.x.x to 4.0.0](https://teamdev.com/dotnetbrowser/migration/from-v3-to-v4/overview/index.md): This guide explains migrating from DotNetBrowser 3.x.x to 4.0.0.
 - [Migrating from 4.0.1 to 4.1.0](https://teamdev.com/dotnetbrowser/migration/within-v4/v4-0-1-v4-1-0/index.md): This guide explains migrating from 4.0.1 to 4.1.0.
 - [Migrating from 4.1.1 to 4.2.0](https://teamdev.com/dotnetbrowser/migration/within-v4/v4-1-1-v4-2-0/index.md): This guide explains migrating from 4.1.1 to 4.2.0.
+- [Migrating from 4.5.1 to 4.6.0](https://teamdev.com/dotnetbrowser/migration/within-v4/v4-5-1-v4-6-0/index.md): This guide explains migrating from 4.5.1 to 4.6.0.
 - [Migrating to 1.7&#43;](https://teamdev.com/dotnetbrowser/migration/within-v1/v1-7/index.md): Migrating to 1.7&#43;
 
 ### Blogs

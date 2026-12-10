@@ -101,6 +101,12 @@ bool? Bool { get; }
 
  [bool](https://learn.microsoft.com/dotnet/api/system.boolean)?
 
+##### Exceptions
+
+ [XPathException](DotNetBrowser.Dom.XPath.md#DotNetBrowser_Dom_XPath_XPathException)
+
+The evaluation result type is not <xref href="DotNetBrowser.Dom.XPath.XPathResultType.Boolean" data-throw-if-not-resolved="false"></xref>.
+
 #### <a id="DotNetBrowser_Dom_XPath_IXPathResult_Iterator"></a> Iterator
 
 Gets the iterator which allows requesting the
@@ -114,6 +120,13 @@ IEnumerable<INode> Iterator { get; }
 
  [IEnumerable](https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable\-1)<[INode](DotNetBrowser.Dom.md#DotNetBrowser_Dom_INode)\>
 
+##### Exceptions
+
+ [XPathException](DotNetBrowser.Dom.XPath.md#DotNetBrowser_Dom_XPath_XPathException)
+
+The evaluation result type is not <xref href="DotNetBrowser.Dom.XPath.XPathResultType.OrderedNodeIterator" data-throw-if-not-resolved="false"></xref>
+or <xref href="DotNetBrowser.Dom.XPath.XPathResultType.UnorderedNodeIterator" data-throw-if-not-resolved="false"></xref>.
+
 #### <a id="DotNetBrowser_Dom_XPath_IXPathResult_Node"></a> Node
 
 Gets the DOM node returned as the result of evaluation.
@@ -126,11 +139,16 @@ INode Node { get; }
 
  [INode](DotNetBrowser.Dom.md#DotNetBrowser_Dom_INode)
 
+##### Exceptions
+
+ [XPathException](DotNetBrowser.Dom.XPath.md#DotNetBrowser_Dom_XPath_XPathException)
+
+The evaluation result type is not <xref href="DotNetBrowser.Dom.XPath.XPathResultType.FirstOrderedNode" data-throw-if-not-resolved="false"></xref>
+or <xref href="DotNetBrowser.Dom.XPath.XPathResultType.AnyUnorderedNode" data-throw-if-not-resolved="false"></xref>.
+
 #### <a id="DotNetBrowser_Dom_XPath_IXPathResult_NodesSnapshot"></a> NodesSnapshot
 
 Gets the snapshot collection of the DOM nodes.
-If evaluation result type is not ordered or
-unordered node iterator then returns null.
 
 ```csharp
 IEnumerable<INode> NodesSnapshot { get; }
@@ -139,6 +157,13 @@ IEnumerable<INode> NodesSnapshot { get; }
 ##### Property Value
 
  [IEnumerable](https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable\-1)<[INode](DotNetBrowser.Dom.md#DotNetBrowser_Dom_INode)\>
+
+##### Exceptions
+
+ [XPathException](DotNetBrowser.Dom.XPath.md#DotNetBrowser_Dom_XPath_XPathException)
+
+The evaluation result type is not <xref href="DotNetBrowser.Dom.XPath.XPathResultType.OrderedNodeSnapshot" data-throw-if-not-resolved="false"></xref>
+or <xref href="DotNetBrowser.Dom.XPath.XPathResultType.UnorderedNodeSnapshot" data-throw-if-not-resolved="false"></xref>.
 
 #### <a id="DotNetBrowser_Dom_XPath_IXPathResult_Numeric"></a> Numeric
 
@@ -152,6 +177,12 @@ double? Numeric { get; }
 
  [double](https://learn.microsoft.com/dotnet/api/system.double)?
 
+##### Exceptions
+
+ [XPathException](DotNetBrowser.Dom.XPath.md#DotNetBrowser_Dom_XPath_XPathException)
+
+The evaluation result type is not <xref href="DotNetBrowser.Dom.XPath.XPathResultType.Number" data-throw-if-not-resolved="false"></xref>.
+
 #### <a id="DotNetBrowser_Dom_XPath_IXPathResult_String"></a> String
 
 Gets the string value of the evaluation result.
@@ -163,6 +194,12 @@ string String { get; }
 ##### Property Value
 
  [string](https://learn.microsoft.com/dotnet/api/system.string)
+
+##### Exceptions
+
+ [XPathException](DotNetBrowser.Dom.XPath.md#DotNetBrowser_Dom_XPath_XPathException)
+
+The evaluation result type is not <xref href="DotNetBrowser.Dom.XPath.XPathResultType.String" data-throw-if-not-resolved="false"></xref>.
 
 #### <a id="DotNetBrowser_Dom_XPath_IXPathResult_Type"></a> Type
 

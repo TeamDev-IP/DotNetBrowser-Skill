@@ -10,13 +10,13 @@
 
 The user's address containing information about a street, city, state, etc.
 
- [Address.Builder](DotNetBrowser.UserData.md#DotNetBrowser_UserData_Address_Builder)
-
-A builder for the <xref href="DotNetBrowser.UserData.Address" data-throw-if-not-resolved="false"></xref> class.
-
  [UserDataProfile.Builder](DotNetBrowser.UserData.md#DotNetBrowser_UserData_UserDataProfile_Builder)
 
 A builder for creating a new <xref href="DotNetBrowser.UserData.UserDataProfile" data-throw-if-not-resolved="false"></xref> instance.
+
+ [Address.Builder](DotNetBrowser.UserData.md#DotNetBrowser_UserData_Address_Builder)
+
+A builder for the <xref href="DotNetBrowser.UserData.Address" data-throw-if-not-resolved="false"></xref> class.
 
  [UserDataProfile](DotNetBrowser.UserData.md#DotNetBrowser_UserData_UserDataProfile)
 

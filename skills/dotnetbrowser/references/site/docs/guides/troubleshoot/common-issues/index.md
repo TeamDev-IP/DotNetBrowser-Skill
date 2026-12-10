@@ -34,7 +34,7 @@ We're aware of two factors that influence that:
 
 * The [remote debugging][remote-debugging] is enabled. Google may block a login attempt if the browser
   exposes the remote debugging port.
-* An outdated browser version. Consider upgrading to the latest DotNetBrowser 4.5.1.
+* An outdated browser version. Consider upgrading to the latest DotNetBrowser 4.6.0.
 
 ## Sign-in prompt appears where Chrome or Edge signs in automatically
 

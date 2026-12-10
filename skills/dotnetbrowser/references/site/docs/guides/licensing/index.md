@@ -212,7 +212,8 @@ We perform a regular review of the licenses associated with the Chromium compone
 
 Below you can find the links to Chromium components licenses associated with DotNetBrowser releases:
 
-- [Chromium 158.0.8127.108 Licenses](https://docs.google.com/spreadsheets/d/1S32srCDgkKieyLj71bTiU1XuEW_1i4keqvmvXST2BTg) (4.5.1 and higher)
+- [Chromium 159.0.8154.59 Licenses](https://docs.google.com/spreadsheets/d/19HNq-hFkZY4EuNyjrMNrjr-B6PqSZoxbO7CpJ9lOQMQ) (4.6.0 and higher)
+- [Chromium 158.0.8127.108 Licenses](https://docs.google.com/spreadsheets/d/1S32srCDgkKieyLj71bTiU1XuEW_1i4keqvmvXST2BTg) (4.5.1)
 - [Chromium 158.0.8127.37 Licenses](https://docs.google.com/spreadsheets/d/1mp0IXmKku8Er12abBRANmBsqQW0n0tObBgdQU3bdSbU) (4.5.0)
 - [Chromium 157.0.8103.51 Licenses](https://docs.google.com/spreadsheets/d/1_vWidugKhFNkGcjg6kMM3eqXqoTyqlz7XPvjgzxaQOs) (4.4.1)
 - [Chromium 157.0.8103.39 Licenses](https://docs.google.com/spreadsheets/d/1Rtu0LDoQaRs5LY48VOOfPRwMkUltrYcp3DFZKLFWHBY) (4.4.0)

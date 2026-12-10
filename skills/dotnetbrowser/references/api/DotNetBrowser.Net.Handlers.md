@@ -738,6 +738,40 @@ that can be created using the <xref href="DotNetBrowser.Net.INetwork.CreateUrlRe
 The <xref href="DotNetBrowser.Net.Handlers.InterceptRequestResponse" data-throw-if-not-resolved="false"></xref> instance that can be used as a
 return value in handler implementation.
 
+#### <a id="DotNetBrowser_Net_Handlers_InterceptRequestResponse_Intercept_DotNetBrowser_Net_DeferredUrlRequestJob_"></a> Intercept\(DeferredUrlRequestJob\)
+
+Creates a <xref href="DotNetBrowser.Net.Handlers.InterceptRequestResponse" data-throw-if-not-resolved="false"></xref> instance indicating that
+the request should be intercepted and its response headers will be supplied later.
+
+```csharp
+public static InterceptRequestResponse Intercept(DeferredUrlRequestJob job)
+```
+
+##### Parameters
+
+`job` [DeferredUrlRequestJob](DotNetBrowser.Net.md#DotNetBrowser_Net_DeferredUrlRequestJob)
+
+The <xref href="DotNetBrowser.Net.DeferredUrlRequestJob" data-throw-if-not-resolved="false"></xref> that can be created using the
+<xref href="DotNetBrowser.Net.INetwork.CreateDeferredUrlRequestJob(DotNetBrowser.Net.UrlRequest)" data-throw-if-not-resolved="false"></xref> method.
+
+##### Returns
+
+ [InterceptRequestResponse](DotNetBrowser.Net.Handlers.md#DotNetBrowser_Net_Handlers_InterceptRequestResponse)
+
+The <xref href="DotNetBrowser.Net.Handlers.InterceptRequestResponse" data-throw-if-not-resolved="false"></xref> instance that can be used as a
+return value in handler implementation.
+
+##### Remarks
+
+The request stays pending until <xref href="DotNetBrowser.Net.DeferredUrlRequestJob.Start(DotNetBrowser.Net.Handlers.UrlRequestJobOptions)" data-throw-if-not-resolved="false"></xref> or
+<xref href="DotNetBrowser.Net.DeferredUrlRequestJob.Fail" data-throw-if-not-resolved="false"></xref> is called.
+
+##### Exceptions
+
+ [ArgumentNullException](https://learn.microsoft.com/dotnet/api/system.argumentnullexception)
+
+<code class="paramref">job</code> is <code>null</code>.
+
 #### <a id="DotNetBrowser_Net_Handlers_InterceptRequestResponse_Proceed"></a> Proceed\(\)
 
 Creates a <xref href="DotNetBrowser.Net.Handlers.InterceptRequestResponse" data-throw-if-not-resolved="false"></xref> instance indicating that
