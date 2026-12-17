@@ -23,8 +23,8 @@ Reference two NuGet packages in the project that runs the test scenario:
   the API shown here is unchanged in Selenium 4.
 * `Selenium.WebDriver.ChromeDriver` — the ChromeDriver executable.
 
-DotNetBrowser 4.6.0 is based on Chromium
-159.0.8154.59, so use a
+DotNetBrowser 4.6.1 is based on Chromium
+159.0.8154.108, so use a
 `Selenium.WebDriver.ChromeDriver` package built for that release.
 
 ## Enabling the endpoint

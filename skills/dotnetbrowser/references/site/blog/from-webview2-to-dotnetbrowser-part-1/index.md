@@ -445,7 +445,7 @@ the form boundary plus each part's `Content-Disposition` and
 `Content-Type`.
 
 You can override the default headers and add more in the
-<a href="https://teamdev.com/dotnetbrowser/api/4.6.0/api/DotNetBrowser.Navigation.LoadUrlParameters.HttpHeaders.html#DotNetBrowser_Navigation_LoadUrlParameters_HttpHeaders">
+<a href="https://teamdev.com/dotnetbrowser/api/4.6.1/api/DotNetBrowser.Navigation.LoadUrlParameters.HttpHeaders.html#DotNetBrowser_Navigation_LoadUrlParameters_HttpHeaders">
 HttpHeaders</a>
 parameter.
 

@@ -305,7 +305,7 @@ You can configure how Chromium controls the third-party cookies:
 * Block third-party cookies in incognito mode.
 
 See available options in 
-[CookieControlsMode](https://teamdev.com/dotnetbrowser/api/4.6.0/api/DotNetBrowser.Profile.CookieControlsMode.html)
+[CookieControlsMode](https://teamdev.com/dotnetbrowser/api/4.6.1/api/DotNetBrowser.Profile.CookieControlsMode.html)
 enum.
 
 For example:

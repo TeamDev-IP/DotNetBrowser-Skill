@@ -736,8 +736,14 @@ A string, a number, a boolean, or `null` that a .NET method returns reaches
 JavaScript as a JavaScript value. An object of a class reaches JavaScript as a
 wrapper of the .NET object. JavaScript can read and set its public properties
 and fields and call its public methods by their .NET names, and the changes go
-to the .NET object. Reading a member that the .NET object doesn't have throws an
-error, and so does adding a new property.
+to the .NET object. For an object without a string indexer or a supported
+string-keyed dictionary, reading a missing member throws an error, except for
+`then` and `toJSON`, which return `null`.
+
+For objects with a string indexer or a supported string-keyed dictionary, a
+missing member can be looked up as a key. The lookup can return a value or throw
+an exception. For `then` and `toJSON`, a `KeyNotFoundException` from the lookup
+returns `null`. Adding a new property throws an error.
 
 Values of .NET numeric types, such as `int` and `decimal`, and of enums reach
 JavaScript as numbers. `DateTime`, `TimeSpan`, and structs that you define
@@ -745,13 +751,8 @@ aren't supported: calling a method that returns one throws the
 `Unsupported type` error. JavaScript also can't call a method that takes a
 struct that you define.
 
-**Important**
-Currently, if a .NET method throws an exception, JavaScript catches the string
-"Exception has been thrown by the target of an invocation.", not an `Error`. The
-string doesn't contain the message of your exception. To report an error to
-JavaScript, catch the exception in the .NET method and return a result that says
-what went wrong.
-
+If an injected .NET method throws an exception, JavaScript catches its message
+as a string, not an `Error`. The message may contain sensitive information.
 
 ### Asynchronous methods
 
@@ -795,8 +796,11 @@ const data = await window.MyObject.LoadData('42').ToJsPromise();
 The page keeps running while the task runs. When the task completes, the promise
 is fulfilled or rejected:
 
-- A `Task<TResult>` that completes successfully fulfills the promise with its
-  result. A `Task` without a result fulfills it with `null`.
+- A `Task<TResult>` that completes successfully can fulfill the promise with
+  its result. For example, a .NET object whose `then` is `null`, or an array,
+  can fulfill the promise. A `Task` without a result fulfills it with `null`.
+- An unsupported result, such as `DateTime`, `TimeSpan`, or a custom struct,
+  rejects the promise with a .NET exception describing the conversion error.
 - A failed task rejects the promise with the `AggregateException` of the task.
   JavaScript gets a wrapper of the .NET object, not an `Error`, so read
   `e.Message`, not `e.message`. The original exception is in the
@@ -807,8 +811,7 @@ is fulfilled or rejected:
 try {
     await window.MyObject.LoadData('42').ToJsPromise();
 } catch (e) {
-    // In Native AOT, read e.Message instead. See the note below.
-    console.log(e === null ? 'Canceled' : e.InnerException.Message);
+    console.log(e === null ? 'Canceled' : e.Message);
 }
 ```
 
@@ -816,17 +819,9 @@ try {
 [injected delegate](#injecting-delegates) returns.
 
 **Important**
-Currently, the promise of a task whose result is `DateTime`, `TimeSpan`, or a
-struct that you define is never fulfilled, so `await` never returns. Return
-`Task<string>` instead.
-
-Currently, if the result of the task is a .NET object, such as an object of your
-class or an array, the promise is rejected with the `No such member: then`
-error. Return a JSON string instead.
-
-Currently, in a [Native AOT](https://teamdev.com/dotnetbrowser/docs/guides/gs/aot-support/) application, the
-rejection object has no `InnerException`, and its `Message` includes the message
-of the original exception.
+In a [Native AOT](https://teamdev.com/dotnetbrowser/docs/guides/gs/aot-support/) application, the rejection
+object for a failed task has no `InnerException`, and its `Message` includes
+the message of the original exception.
 
 
 ### Threads

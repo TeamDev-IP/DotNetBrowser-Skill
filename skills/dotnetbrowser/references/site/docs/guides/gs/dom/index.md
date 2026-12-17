@@ -122,7 +122,7 @@ End If
 To get the nodes that an expression finds, pass the result type to `Evaluate()` and read the property for that type:
 
 * `FirstOrderedNode` or `AnyUnorderedNode`: `Node` returns the first matching node in document order (`FirstOrderedNode`) or any matching node (`AnyUnorderedNode`), or `null` when nothing matches.
-* `OrderedNodeSnapshot` or `UnorderedNodeSnapshot`: `NodesSnapshot` returns all matching nodes.
+* `OrderedNodeSnapshot` or `UnorderedNodeSnapshot`: `NodesSnapshot` returns all matching nodes, or an empty collection when nothing matches.
 * `OrderedNodeIterator` or `UnorderedNodeIterator`: `Iterator` returns the matching nodes one by one as you go through it.
 
 Reading the property of another type throws `XPathException`. Without a type, `Evaluate()` uses `XPathResultType.Any`, and the expression decides the type. For an expression that selects nodes, the result type is `UnorderedNodeIterator`, so `Node` and `NodesSnapshot` throw.
@@ -155,17 +155,10 @@ Prefer a snapshot to an iterator. You can go through an iterator only once, and 
 ```csharp
 IXPathResult links = document.Evaluate("//a[@href]",
     XPathResultType.OrderedNodeSnapshot);
-try
+foreach (INode node in links.NodesSnapshot)
 {
-    foreach (INode node in links.NodesSnapshot)
-    {
-        var link = (IElement)node;
-        Console.WriteLine($"{link.InnerText}: {link.Attributes["href"]}");
-    }
-}
-catch (XPathException)
-{
-    // Nothing matches (4.5.1 and earlier). See the note below.
+    var link = (IElement)node;
+    Console.WriteLine($"{link.InnerText}: {link.Attributes["href"]}");
 }
 ```
 
@@ -173,20 +166,12 @@ catch (XPathException)
 ```vb
 Dim links As IXPathResult = document.Evaluate("//a[@href]",
     XPathResultType.OrderedNodeSnapshot)
-Try
-    For Each node As INode In links.NodesSnapshot
-        Dim link = DirectCast(node, IElement)
-        Console.WriteLine($"{link.InnerText}: {link.Attributes("href")}")
-    Next
-Catch ex As XPathException
-    ' Nothing matches (4.5.1 and earlier). See the note below.
-End Try
+For Each node As INode In links.NodesSnapshot
+    Dim link = DirectCast(node, IElement)
+    Console.WriteLine($"{link.InnerText}: {link.Attributes("href")}")
+Next
 ```
 
-
-
-**Important**
-In DotNetBrowser 4.5.1 and earlier, when nothing matches, `NodesSnapshot` throws `XPathException` instead of returning an empty collection.
 
 
 ### Query selector
