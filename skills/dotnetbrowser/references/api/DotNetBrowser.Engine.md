@@ -1173,6 +1173,14 @@ public string UserDataDirectory { get; }
     <b>Important</b>: the user data directory cannot be used at the same time by multiple <xref href="DotNetBrowser.Engine.IEngine" data-throw-if-not-resolved="false"></xref>
     instances running in a single or different applications.
 </p>
+<p>
+    If the user data directory is not set, the engine uses a new temporary directory. It is deleted
+    when the engine exits. On Linux, if the application was terminated before that, a later engine
+    start deletes it too. This does not apply when the user has no home directory and the temporary
+    directory is created in the Chromium directory. To keep the user data between runs, set a
+    directory of your choice instead, outside the DotNetBrowser data directories, where a copy of a
+    temporary directory can be deleted as a leftover.
+</p>
 
 ### Methods
 
@@ -1692,6 +1700,14 @@ public string UserDataDirectory { get; set; }
 <p>
     <b>Important</b>: the user data directory cannot be used at the same time by multiple <xref href="DotNetBrowser.Engine.IEngine" data-throw-if-not-resolved="false"></xref>
     instances running in a single or different applications.
+</p>
+<p>
+    If the user data directory is not set, the engine uses a new temporary directory. It is deleted
+    when the engine exits. On Linux, if the application was terminated before that, a later engine
+    start deletes it too. This does not apply when the user has no home directory and the temporary
+    directory is created in the Chromium directory. To keep the user data between runs, set a
+    directory of your choice instead, outside the DotNetBrowser data directories, where a copy of a
+    temporary directory can be deleted as a leftover.
 </p>
 
 #### <a id="DotNetBrowser_Engine_EngineOptions_Builder_WebSecurityDisabled"></a> WebSecurityDisabled

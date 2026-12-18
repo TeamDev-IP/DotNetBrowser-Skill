@@ -299,7 +299,9 @@ End If
 
 ## Taking bitmap of a web page
 
-The library allows you to take a bitmap that contains the pixels of the currently loaded web page. The bitmap size equals to the size of the `IBrowser` instance where the web page is loaded.
+The library allows you to take a bitmap that contains the pixels of the currently loaded web page. The bitmap size is the size of the `IBrowser` instance multiplied by the display scale factor. For example, at 150% display scaling, an 800x600 browser gives a 1200x900 bitmap.
+
+Without a `BrowserView`, to get a bitmap of the same size as the browser on a scaled display, add the `--force-device-scale-factor=1` [Chromium switch](https://teamdev.com/dotnetbrowser/docs/guides/gs/engine/#chromium-switches). On Windows, in a process that isn't [DPI-aware](https://teamdev.com/dotnetbrowser/docs/guides/requirements/#hidpi-monitors), such as a console app by default, the scale factor is always 1, so the bitmap already has the size of the browser.
 
 To get an image of a web page, we recommend performing the following actions:
 
@@ -412,7 +414,7 @@ Using `IBrowserSettings` you can configure different content settings for a sing
 - disable images, plugins, JavaScript, local storage, application cache;
 - allow running insecure content or allow JavaScript access clipboard.
 
-You can find the list of other supported settings in [API specification](https://teamdev.com/dotnetbrowser/api/4.6.0/api/DotNetBrowser.Browser.IBrowserSettings.html).
+You can find the list of other supported settings in [API specification](https://teamdev.com/dotnetbrowser/api/4.6.1/api/DotNetBrowser.Browser.IBrowserSettings.html).
 
 ### Default encoding
 

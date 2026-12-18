@@ -1,6 +1,6 @@
 # DotNetBrowser documentation index
 
-Snapshot of https://teamdev.com/dotnetbrowser/ taken 2026-12-09 for DotNetBrowser 4.6.0. Local files are relative to this file. Entries without a local file exist only online. Links inside the pages point to the live site; see ../lookup.md for how to resolve them to local files.
+Snapshot of https://teamdev.com/dotnetbrowser/ taken 2026-12-17 for DotNetBrowser 4.6.1. Local files are relative to this file. Entries without a local file exist only online. Links inside the pages point to the live site; see ../lookup.md for how to resolve them to local files.
 
 ## Overview
 
@@ -96,6 +96,7 @@ Snapshot of https://teamdev.com/dotnetbrowser/ taken 2026-12-09 for DotNetBrowse
 
 | Title | Description | Local file | Live URL |
 |---|---|---|---|
+| DotNetBrowser 4.6.1 | DotNetBrowser 4.6.1 - Linux security and input fixes, spell checking, and Chromium 159 updates. | releases/2026/v4-6-1/index.md | https://teamdev.com/dotnetbrowser/releases/2026/v4-6-1/index.md |
 | DotNetBrowser 4.6.0 | DotNetBrowser 4.6.0 - Deferred intercepted response headers, Chromium 159, Windows, and macOS fixes. | releases/2026/v4-6-0/index.md | https://teamdev.com/dotnetbrowser/releases/2026/v4-6-0/index.md |
 | DotNetBrowser 4.5.1 | DotNetBrowser 4.5.1 - .NET 11, Linux security, and fixes. | releases/2026/v4-5-1/index.md | https://teamdev.com/dotnetbrowser/releases/2026/v4-5-1/index.md |
 | DotNetBrowser 4.5.0 | DotNetBrowser 4.5.0 - Audio capture, Task Manager, macOS sandbox. | releases/2026/v4-5-0/index.md | https://teamdev.com/dotnetbrowser/releases/2026/v4-5-0/index.md |
@@ -156,6 +157,7 @@ Snapshot of https://teamdev.com/dotnetbrowser/ taken 2026-12-09 for DotNetBrowse
 | Deploying DotNetBrowser applications with Docker | This article demonstrates how to deploy a DotNetBrowser application using Docker. | blog/deploying-dotnetbrowser-applications-with-docker/index.md | https://teamdev.com/dotnetbrowser/blog/deploying-dotnetbrowser-applications-with-docker/index.md |
 | DotNetBrowser 2 reaches end-of-life | DotNetBrowser 2 is reaching end-of-life and we explain what changes and how to switch to DotNetBrowser 3. | blog/dotnetbrowser-2-reaches-end-of-life/index.md | https://teamdev.com/dotnetbrowser/blog/dotnetbrowser-2-reaches-end-of-life/index.md |
 | DotNetBrowser oder WebView2: Ein Vergleich für Entwickler | Dieser Artikel vergleicht DotNetBrowser und WebView2 und argumentiert, dass DotNetBrowser für den kommerziellen Einsatz besser geeignet ist. | blog/dotnetbrowser-oder-webview2-deutsch/index.md | https://teamdev.com/dotnetbrowser/blog/dotnetbrowser-oder-webview2-deutsch/index.md |
+| DotNetBrowser or Avalonia's WebView | How to embed a web browser in an Avalonia UI app: a comparison of DotNetBrowser and the WebView control of Avalonia 12. | blog/dotnetbrowser-or-avalonia-webview/index.md | https://teamdev.com/dotnetbrowser/blog/dotnetbrowser-or-avalonia-webview/index.md |
 | DotNetBrowser or CefSharp | This article compares DotNetBrowser and CefSharp and helps you choose between them. | blog/dotnetbrowser-or-cefsharp/index.md | https://teamdev.com/dotnetbrowser/blog/dotnetbrowser-or-cefsharp/index.md |
 | DotNetBrowser or EO.WebBrowser | This article compares DotNetBrowser and EO.WebBrowser and helps to choose between them. | blog/dotnetbrowser-or-eo-webbrowser/index.md | https://teamdev.com/dotnetbrowser/blog/dotnetbrowser-or-eo-webbrowser/index.md |
 | DotNetBrowser or WebView2 | This article compares DotNetBrowser and WebView2 and argues that DotNetBrowser is better for commercial use. | blog/dotnetbrowser-or-webview2/index.md | https://teamdev.com/dotnetbrowser/blog/dotnetbrowser-or-webview2/index.md |
@@ -167,7 +169,7 @@ Snapshot of https://teamdev.com/dotnetbrowser/ taken 2026-12-09 for DotNetBrowse
 | From WebView2 to DotNetBrowser: Part 2 | This article shows how to migrate proxy, cookies, profiles, context menus, downloads, printing, DevTools, and extensions from WebView2 to DotNetBrowser. | blog/from-webview2-to-dotnetbrowser-part-2/index.md | https://teamdev.com/dotnetbrowser/blog/from-webview2-to-dotnetbrowser-part-2/index.md |
 | How to generate PDF in C# | The step-by-step tutorial on how to generate PDF files in C# with DotNetBrowser. | blog/how-to-generate-pdf-in-c-sharp/index.md | https://teamdev.com/dotnetbrowser/blog/how-to-generate-pdf-in-c-sharp/index.md |
 | How to monitor product prices and stock with C# and DotNetBrowser | This article shows how to build a C# background job that watches a sneaker shop's product pages for price and stock changes and sends an alert. | blog/monitor-product-prices/index.md | https://teamdev.com/dotnetbrowser/blog/monitor-product-prices/index.md |
-| How to render web content as a texture in Unity3D | The step-by-step tutorial on how to render web content as a texture in Unity3D with DotNetBrowser. | blog/how-to-render-web-content-as-a-texture-in-unity3d/index.md | https://teamdev.com/dotnetbrowser/blog/how-to-render-web-content-as-a-texture-in-unity3d/index.md |
+| How to render web content as a texture in Unity3D | A step-by-step tutorial on how to add a web view (an embedded browser) to Unity3D and render web pages as a texture with DotNetBrowser. | blog/how-to-render-web-content-as-a-texture-in-unity3d/index.md | https://teamdev.com/dotnetbrowser/blog/how-to-render-web-content-as-a-texture-in-unity3d/index.md |
 | How to run a Chromium browser in a Windows service with C# | This article shows how to run Chromium in a Windows service with DotNetBrowser and render web pages to PDF with no signed-in user. | blog/chromium-in-windows-service/index.md | https://teamdev.com/dotnetbrowser/blog/chromium-in-windows-service/index.md |
 | How to use a local AI model in DotNetBrowser | This article demonstrates how to use a local AI model in DotNetBrowser applications. | blog/how-to-use-local-llm-in-dotnetbrowser/index.md | https://teamdev.com/dotnetbrowser/blog/how-to-use-local-llm-in-dotnetbrowser/index.md |
 | HTML rich text editor for WPF, WinForms and Avalonia apps | This article shows how to add an HTML rich text editor to a WPF, WinForms, or Avalonia UI app by hosting the Quill editor in DotNetBrowser. | blog/html-rich-text-editor/index.md | https://teamdev.com/dotnetbrowser/blog/html-rich-text-editor/index.md |

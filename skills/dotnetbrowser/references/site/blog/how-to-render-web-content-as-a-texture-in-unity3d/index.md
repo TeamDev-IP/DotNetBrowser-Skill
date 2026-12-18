@@ -1,11 +1,11 @@
 # How to render web content as a texture in Unity3D
 
 Unity is an incredibly versatile game engine that allows developers to integrate
-a wide range of media into their projects. However, it lacks one of the most
-exciting features — the ability to render web content, such as HTML, CSS, and
-JavaScript, directly onto textures in a 3D scene. This technique opens up
-possibilities for creating dynamic, interactive elements in your Unity projects,
-such as in-game browsers, menus, chats, internal wiki, or live data displays.
+a wide range of media into their projects. However, it has no built-in web view
+or embedded browser. Unity can’t render web content, such as HTML, CSS, and
+JavaScript, directly onto textures in a 3D scene. Rendering web pages onto
+a texture lets you create interactive elements in Unity: in-game browsers,
+menus, chats, an internal wiki, or live data displays.
 
 To achieve this functionality in your project, you’ll need to integrate a web
 view into Unity. DotNetBrowser is a separate .NET library that is used to load
@@ -23,12 +23,20 @@ Unity3D using DotNetBrowser.
 First, ensure your Unity environment is set up and ready to use. Open Unity Hub
 and create a new 3D project for Windows, macOS, or Linux.
 
+DotNetBrowser works in Unity with these limits:
+
+- Desktop standalone players only: Windows, macOS on Intel and Apple silicon,
+  and Linux. Mobile, WebGL, and console targets aren’t supported.
+- The Mono scripting backend only. IL2CPP isn’t supported, so keep Mono in
+  “Edit → Project Settings → Player → Other Settings → Scripting Backend”.
+
 ## Install DotNetBrowser
 
 To install DotNetBrowser dependencies as a package, do the following:
 
-1. In the Unity Editor top menu, click the “Window → Package Manager” menu item 
-   to open the Package Manager.
+1. In the Unity Editor top menu, click the “Window → Package Management →
+   Package Manager” menu item to open the Package Manager. In older Unity
+   versions, the menu item is “Window → Package Manager”.
 2. In the Package Manager window, click the “+” button in its top left corner, 
    and select “Install package from git URL…” menu item.
 
@@ -38,6 +46,11 @@ To install DotNetBrowser dependencies as a package, do the following:
     https://github.com/TeamDev-IP/DotNetBrowser-Examples.git?path=csharp/unity3d/Dependencies
     ```
 3. Wait until the package is installed and DotNetBrowser dependencies are restored. 
+   The package downloads DotNetBrowser and the Chromium binaries for your
+   platform from nuget.org. The download can take a few minutes. It runs in the
+   background, and the Editor status bar shows its progress. Until it finishes,
+   the Editor postpones script compilation and Play mode. When it finishes, the
+   Console shows “The DotNetBrowser assemblies are restored.”
    The installed package should look like this:
     ![The Package Manager with the DotNetBrowser dependencies package installed.](https://teamdev.com/dotnetbrowser/blog/how-to-render-web-content-as-a-texture-in-unity3d/package-manager-macos.webp)
     <p class="image-caption">The Package Manager with the DotNetBrowser dependencies package installed.</p>
@@ -68,10 +81,12 @@ that will display the web page as a texture.
 Now, you need to render the web page or HTML content to a texture that can be 
 applied to the material.
 
-1. Create a script to handle web content. Create a new C# script (right-click 
-   in “Assets → Create → Empty C# Script” and name it `BrowserScript`).
-2. Write the code to load and render web content. Here’s a sample script that 
-   initializes DotNetBrowser for rendering a web page on a texture:
+1. Create a script to handle web content. Create a new C# script (right-click
+   in the “Assets” folder, select “Create → Scripting → MonoBehaviour Script”,
+   and name it `BrowserScript`).
+2. Write the code to load and render web content. Replace the generated code
+   with this sample script that initializes DotNetBrowser for rendering a web
+   page on a texture:
 
 ```csharp
 using DotNetBrowser.Browser;
@@ -88,6 +103,8 @@ namespace Assets.Scripts
     public class BrowserScript : MonoBehaviour
     {
         private Texture2D texture;
+        // The bitmap that the texture shows now.
+        private Bitmap appliedBitmap;
 
         // The URL to render.
         public string DefaultUrl = "https://html5test.teamdev.com";
@@ -135,21 +152,25 @@ namespace Assets.Scripts
 
         public void Update()
         {
-            if (Bitmap == null) return;
+            // Every paint produces a new bitmap. If it's the one that
+            // the texture already shows, there is nothing to upload.
+            var bitmap = Bitmap;
+            if (bitmap == null || bitmap == appliedBitmap) return;
+            appliedBitmap = bitmap;
 
-            int newWidth = (int)Bitmap.Size.Width;
-            int newHeight = (int)Bitmap.Size.Height;
+            int newWidth = (int)bitmap.Size.Width;
+            int newHeight = (int)bitmap.Size.Height;
             if (texture == null || texture.width != newWidth
                 || texture.height != newHeight)
             {
                 texture = new Texture2D(newWidth, newHeight,
-                    TextureFormat.BGRA32, true);
+                    TextureFormat.BGRA32, false);
                 var render = gameObject.GetComponent<MeshRenderer>();
                 render.material.mainTexture = texture;
             }
 
-            texture.SetPixelData((byte[])Bitmap.Pixels, 0);
-            texture.Apply(true);
+            texture.SetPixelData((byte[])bitmap.Pixels, 0);
+            texture.Apply(false);
         }
 
         public void Start()
@@ -188,8 +209,15 @@ users interact with the web page by using a mouse or touch screen.
 You may need to capture user clicks, mouse movements, or touch events to pass
 them to the web content for interaction.
 
+The code in this section reads the mouse position through the `Input` class.
+New projects in recent Unity 6 versions use only the Input System package, and
+in such projects, the `Input` class throws an exception. To make the code
+work, set “Edit → Project Settings → Player → Other Settings → Active Input
+Handling” to “Both”.
+
 The simplest way to capture mouse clicks in Unity is to add the `OnMouseDown()`
-and `OnMouseUp()` methods to the `BrowserScript`:
+and `OnMouseUp()` methods to the `BrowserScript` class. These methods need
+<nobr>`using DotNetBrowser.Input.Mouse.Events;`</nobr> at the top of the file:
 
 ```csharp
 // Get the current mouse point in browser coordinates.
@@ -204,19 +232,22 @@ private Point GetMousePoint()
 
         // Perform a raycast to detect collision 
         // with objects on the scene.
-        if (Physics.Raycast(ray, out RaycastHit hit))
+        if (texture != null && Physics.Raycast(ray, out RaycastHit hit))
         {
             // Calculate the coordinates in the browser space.
+            // The texture has the size of the browser frame in pixels.
+            // On a high-DPI display, such as Retina, it's larger
+            // than the browser.
             // Since "Tiling X" is -1, the X coordinate is inverted.
-            int x = (int)(Width * (1 - hit.textureCoord.x));
-            int y = (int)(Height * hit.textureCoord.y);
+            int x = (int)(texture.width * (1 - hit.textureCoord.x));
+            int y = (int)(texture.height * hit.textureCoord.y);
 
             return new Point(x, y);
         }
     }
 
     // Return null if no valid point could be calculated 
-    // (e.g., no camera or no raycast hit).
+    // (e.g., no camera, no painted frame yet, or no raycast hit).
     return null;
 }
 
@@ -261,17 +292,23 @@ implemented.
 
 ## Optimize performance
 
-Rendering web content in Unity can be resource-intensive. To optimize 
-the performance:
+The cost of a web texture comes from painting the browser frames and copying
+each of them into the texture. To keep it low:
 
-- Avoid rendering large browser images if they are unnecessary: The browser size 
-  is also the texture size, and large textures have an impact on the 
-  overall performance.
+- Keep the browser small: The texture has the size of the browser frame in
+  pixels, and a frame takes width × height × 4 bytes. That’s about 3 MB at
+  1024×768, 8 MB at 1920×1080, and 33 MB at 3840×2160. On a high-DPI display,
+  the frame is larger: at 200% scaling, it has four times as many pixels. Every
+  repaint of the page copies the whole frame.
 - Optimize web content: Ensure that the web page you’re rendering is optimized 
   for quick loading and minimal resource usage.
-- Adjust frame rate: Limit the frame rate or refresh rate of the browser 
-  rendering by preventing unnecessary texture updates. For instance, there is no 
-  need to update the texture pixels if the bitmap was not updated by DotNetBrowser.
+- Upload only new frames: The script above updates the texture only when
+  DotNetBrowser paints a new bitmap. A page that doesn’t change doesn’t repaint,
+  so it causes no uploads.
+- Turn on mipmaps only when you need them: The script creates the texture
+  without mipmaps. For a plane seen from far away or at a steep angle, pass
+  `true` to the `Texture2D` constructor and to `Apply()` for a smoother image.
+  Unity then rebuilds the mipmaps on every upload.
 
 ## Conclusion
 
@@ -288,4 +325,4 @@ interactive application, these techniques can significantly enhance the user
 experience.
 
 [simulating-input]: https://teamdev.com/dotnetbrowser/docs/guides/gs/browser/#simulating-user-input
-[example]: https://github.com/TeamDev-IP/DotNetBrowser-Examples/tree/v3/csharp/unity3d
+[example]: https://github.com/TeamDev-IP/DotNetBrowser-Examples/tree/v4/csharp/unity3d

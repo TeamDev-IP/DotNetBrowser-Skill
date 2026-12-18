@@ -99,7 +99,7 @@ Read [more](https://teamdev.com/dotnetbrowser/docs/guides/gs/browser-view/#off-s
 
 ### Language
 
-This option configures the language used on the default error pages and message [dialogs](https://teamdev.com/dotnetbrowser/docs/guides/gs/dialogs/). By default, the language is dynamically configured according to the default locale of your .NET application. If the list of [supported languages](https://teamdev.com/dotnetbrowser/api/4.6.0/api/DotNetBrowser.Ui.Language.html) does not contain the language obtained from the .NET application locale, American English is used.
+This option configures the language used on the default error pages and message [dialogs](https://teamdev.com/dotnetbrowser/docs/guides/gs/dialogs/). By default, the language is dynamically configured according to the default locale of your .NET application. If the list of [supported languages](https://teamdev.com/dotnetbrowser/api/4.6.1/api/DotNetBrowser.Ui.Language.html) does not contain the language obtained from the .NET application locale, American English is used.
 
 Current option allows to override the default behavior and configure the Chromium engine with the given language. See the code sample below:
 
@@ -154,7 +154,20 @@ Same user data directory cannot be used simultaneously by multiple `IEngine` ins
 
 
 **Note**
-If you do not provide the user data directory path, DotNetBrowser creates and uses a temp directory in the user's temp folder.
+If you do not provide a user data directory path, DotNetBrowser creates a
+temporary directory for the engine and deletes it when Chromium exits. Set
+`UserDataDirectory` to a permanent directory to retain data between sessions.
+
+On Linux, the generated directory is private to the current user. It is
+usually located at `~/.local/share/.DotNetBrowser/temp/<guid>`. When an
+application is killed or crashes, a later engine start removes its generated
+directory if it is no longer in use. Directories created by earlier versions
+under `~/.local/share/.DotNetBrowser/data` are not removed.
+
+If the current user has no absolute home directory, the generated directory
+is placed under `<ChromiumDirectory>/data/<guid>`. Its privacy depends on the
+permissions of the Chromium directory. Abandoned directories in this fallback
+location are not removed on a later start.
 
 
 ### Incognito
@@ -461,7 +474,7 @@ Do not open the remote debugging URL in other web browser applications such as M
 
 
 **Note**
-The remote debugging feature is compatible only with the Chromium version used by DotNetBrowser library. For example, if you use DotNetBrowser 4.6.0 based on Chromium 159.0.8154.59, you can open the remote debugging URL only in the same Chromium/Google Chrome.
+The remote debugging feature is compatible only with the Chromium version used by DotNetBrowser library. For example, if you use DotNetBrowser 4.6.1 based on Chromium 159.0.8154.108, you can open the remote debugging URL only in the same Chromium/Google Chrome.
 <br>
 <br>
 We recommend loading the remote debugging URL in an `IBrowser` instance instead of Google Chrome.

@@ -226,7 +226,7 @@ Dim userAgent As String = browser.UserAgent
 
 ## User-Agent Client Hints
 
-You can override the default [User-Agent Client Hints](https://teamdev.com/dotnetbrowser/api/4.6.0/api/DotNetBrowser.Profile.IProfile.UserAgentMetadata.html) string and configure `IBrowser` to use a custom set of values. See the code sample below:
+You can override the default [User-Agent Client Hints](https://teamdev.com/dotnetbrowser/api/4.6.1/api/DotNetBrowser.Profile.IProfile.UserAgentMetadata.html) string and configure `IBrowser` to use a custom set of values. See the code sample below:
 
 **C#**
 ```csharp
@@ -412,7 +412,7 @@ browser.Keyboard.KeyPressed.Handler =
 
 ### Simulating user input
 
-DotNetBrowser allows to simulate mouse and keyboard input. Simulation is available in both off-screen and hardware-accelerated rendering modes for WPF, Windows Forms, and Avalonia UI.
+DotNetBrowser lets you simulate mouse and keyboard input. Simulation is available in both off-screen and hardware-accelerated rendering modes for WPF, Windows Forms, WinUI 3, and Avalonia UI.
 
 You can simulate input by raising mouse and keyboard events. For example, here is how to simulate typing:
 
@@ -585,9 +585,78 @@ mouse.Released.Raise(releaseEvent)
 
 
 
-For the simplest cases, the `SimulateClick()` extension method of `IMouse` from the `DotNetBrowser.Input.Mouse` namespace raises these events in one call, at a point or at the center of an element. It doesn't let you control the timing or the point inside an element. For that, raise the events yourself.
+For the simplest cases, the `SimulateClick()` extension method of `IMouse` from the `DotNetBrowser.Input.Mouse` namespace raises these events in one call, at a point or at the center of an element. It doesn't let you control the timing or the point inside an element. For that, raise the events yourself. On a scaled display, the coordinates may need to be scaled. See [Mouse coordinates and display scaling](#mouse-coordinates-and-display-scaling).
 
 To simulate a click on an element without mouse input, call `IElement.Click()`. See [Simulating click](https://teamdev.com/dotnetbrowser/docs/guides/gs/dom/#simulating-click) for how it differs from a mouse click.
+
+### Mouse coordinates and display scaling
+
+The units of `Location` in the mouse events that you raise depend on how you show the browser:
+
+* With a `BrowserView` in WPF, WinUI 3, or Avalonia UI, `Location` is in the same units as `IBrowser.Size`. At 100% page zoom, you can pass the coordinates of an element in the main frame from [`IElement.BoundingClientRect`](https://teamdev.com/dotnetbrowser/docs/guides/gs/dom/#element-bounds) as they are.
+* With a `BrowserView` in Windows Forms, `Location` is in physical pixels, the same units as the bitmap of the page.
+* Without a `BrowserView`, in the [off-screen rendering mode](https://teamdev.com/dotnetbrowser/docs/guides/gs/engine/#off-screen-mode) with `IOffScreenRenderProvider.PaintHandler` set, `Location` is in physical pixels too, starting from the first frame. Set the handler even if you don't need the frames: without it, the units differ by operating system.
+
+At 100% display scaling, physical pixels and the units of `IBrowser.Size` are the same. At 150% scaling, the scale factor is 1.5, and a click that you raise at (200, 150) in Windows Forms lands at (133, 100) on the page instead. Without a `BrowserView` on a Mac with a Retina display, the scale factor is 2, so the same click lands at (100, 75).
+
+In Windows Forms and without a `BrowserView`, multiply the coordinates by the display scale factor.
+
+Here is how to click the center of `element`, an `IElement` in the main frame, where `scaleFactor` is the scale factor as a `double` (see below). For an element inside an iframe, the bounds are relative to that iframe, not to the page. See [Elements in iframes](https://teamdev.com/dotnetbrowser/docs/guides/gs/dom/#elements-in-iframes). The code assumes 100% page zoom:
+
+
+**C#**
+```csharp
+var center = element.BoundingClientRect.Center();
+var location = new DotNetBrowser.Geometry.Point(
+    (int)Math.Round(center.X * scaleFactor),
+    (int)Math.Round(center.Y * scaleFactor));
+browser.Mouse.SimulateClick(MouseButton.Left, location);
+```
+
+**VB**
+```vb
+Dim center = element.BoundingClientRect.Center()
+Dim location As New DotNetBrowser.Geometry.Point(
+    CInt(Math.Round(center.X * scaleFactor)),
+    CInt(Math.Round(center.Y * scaleFactor)))
+browser.Mouse.SimulateClick(MouseButton.Left, location)
+```
+
+
+
+`DotNetBrowser.Geometry.Point` is spelled out because `System.Drawing`, which Windows Forms code usually imports, also has a `Point`.
+
+**Important**
+Currently, the `SimulateClick()` overload that takes an `IElement` clicks the center of its `BoundingClientRect` without applying the scale factor. In Windows Forms and without a `BrowserView`, the click can miss the element on a scaled display, so pass the point from the code above instead.
+
+
+To get the scale factor:
+
+* In Windows Forms, use `browserView.DeviceDpi / 96.0`, where `browserView` is the `BrowserView`. In C#, `DeviceDpi` is an `int`, so `/ 96` is an integer division and gives 1 at 150% scaling. On .NET Framework, `DeviceDpi` requires version 4.7 or later.
+* Without a `BrowserView`, in the off-screen rendering mode, read `PaintParameters.ScaleFactor` in the paint handler. `PaintParameters` is from the `DotNetBrowser.Browser.Widgets.Handlers` namespace. On Windows, in a process that isn't [DPI-aware](https://teamdev.com/dotnetbrowser/docs/guides/requirements/#hidpi-monitors), such as a console app by default, the scale factor is always 1. The handler receives the scale factor with the first frame, so set the handler and call `Show()` before you load the page, and use the value after the page loads:
+
+
+**C#**
+```csharp
+double scaleFactor = 1;
+var renderProvider = (IOffScreenRenderProvider)browser;
+renderProvider.PaintHandler =
+    new Handler<PaintParameters>(p => scaleFactor = p.ScaleFactor);
+renderProvider.Show();
+```
+
+**VB**
+```vb
+Dim scaleFactor As Double = 1
+Dim renderProvider = CType(browser, IOffScreenRenderProvider)
+renderProvider.PaintHandler =
+    New Handler(Of PaintParameters)(Sub(p) scaleFactor = p.ScaleFactor)
+renderProvider.Show()
+```
+
+
+
+Assigning `PaintHandler` replaces any handler that you already set. If your app has its own paint handler, read `ScaleFactor` there.
 
 ## WebRTC screen sharing
 

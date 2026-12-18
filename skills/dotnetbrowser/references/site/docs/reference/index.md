@@ -9,6 +9,7 @@ This page provides the links to the official automatically-generated API referen
 For information on the API changes, refer to the [Release Notes](https://teamdev.com/dotnetbrowser/releases/) page.
 
 
+- [4.6.1](https://teamdev.com/dotnetbrowser/api/4.6.1/api/DotNetBrowser.html)
 - [4.6.0](https://teamdev.com/dotnetbrowser/api/4.6.0/api/DotNetBrowser.html)
 - [4.5.1](https://teamdev.com/dotnetbrowser/api/4.5.1/api/DotNetBrowser.html)
 - [4.5.0](https://teamdev.com/dotnetbrowser/api/4.5.0/api/DotNetBrowser.html)

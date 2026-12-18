@@ -1,6 +1,6 @@
 # DotNetBrowser API index
 
-DotNetBrowser 4.6.0, generated 2026-12-09. 597 types in 93 namespaces. Each namespace is one file: a list of its types, then every type with all of its members. Find the type below and read only the lines from the last column: `<Namespace>.md:<first>-<last>` is lines `<first>` to `<last>` of `<Namespace>.md`.
+DotNetBrowser 4.6.1, generated 2026-12-17. 597 types in 93 namespaces. Each namespace is one file: a list of its types, then every type with all of its members. Find the type below and read only the lines from the last column: `<Namespace>.md:<first>-<last>` is lines `<first>` to `<last>` of `<Namespace>.md`.
 
 ## DotNetBrowser
 
@@ -545,34 +545,34 @@ DotNetBrowser 4.6.0, generated 2026-12-09. 597 types in 93 namespaces. Each name
 | `ConnectionClosedException` | The exception thrown when the connection to the Chromium engine appears to be closed. | DotNetBrowser.Engine.md:347-391 |
 | `EngineFactory` | Factory class that is used to create `IEngine` instances. | DotNetBrowser.Engine.md:393-607 |
 | `EngineInitializationException` | The base class for those exceptions that can be thrown during `IEngine` initialization. | DotNetBrowser.Engine.md:609-693 |
-| `EngineOptions` | The options that are used to configure `IEngine` instances. | DotNetBrowser.Engine.md:695-1197 |
-| `EngineOptions.Builder` | A builder class to construct engine options. | DotNetBrowser.Engine.md:1199-1723 |
-| `InvalidLicenseException` | Thrown when the given license is invalid. | DotNetBrowser.Engine.md:1725-1781 |
-| `LicenseException` | The base class for those exceptions that can be thrown during license checking. | DotNetBrowser.Engine.md:1783-1848 |
-| `MissingDependencyException` | Thrown when Chromium fails to find the required system libraries on Linux. | DotNetBrowser.Engine.md:1850-1901 |
-| `NoLicenseException` | Thrown when no license found. | DotNetBrowser.Engine.md:1903-1955 |
-| `PasswordStore` | Defines password store types that are used to specify which encryption storage backend to use to encrypt cookies on Linux. | DotNetBrowser.Engine.md:1957-2102 |
-| `SandboxNotSupportedException` | Thrown when the current environment does not support creating processes within a new user namespace, preventing Chromium from being launched in sandbox mode. | DotNetBrowser.Engine.md:2104-2158 |
-| `UserDataCreationException` | Thrown when the user data directory cannot be created. | DotNetBrowser.Engine.md:2160-2230 |
-| `UserDataInUseException` | Thrown when the user data directory is already in use by another Chromium engine instance. | DotNetBrowser.Engine.md:2232-2301 |
+| `EngineOptions` | The options that are used to configure `IEngine` instances. | DotNetBrowser.Engine.md:695-1205 |
+| `EngineOptions.Builder` | A builder class to construct engine options. | DotNetBrowser.Engine.md:1207-1739 |
+| `InvalidLicenseException` | Thrown when the given license is invalid. | DotNetBrowser.Engine.md:1741-1797 |
+| `LicenseException` | The base class for those exceptions that can be thrown during license checking. | DotNetBrowser.Engine.md:1799-1864 |
+| `MissingDependencyException` | Thrown when Chromium fails to find the required system libraries on Linux. | DotNetBrowser.Engine.md:1866-1917 |
+| `NoLicenseException` | Thrown when no license found. | DotNetBrowser.Engine.md:1919-1971 |
+| `PasswordStore` | Defines password store types that are used to specify which encryption storage backend to use to encrypt cookies on Linux. | DotNetBrowser.Engine.md:1973-2118 |
+| `SandboxNotSupportedException` | Thrown when the current environment does not support creating processes within a new user namespace, preventing Chromium from being launched in sandbox mode. | DotNetBrowser.Engine.md:2120-2174 |
+| `UserDataCreationException` | Thrown when the user data directory cannot be created. | DotNetBrowser.Engine.md:2176-2246 |
+| `UserDataInUseException` | Thrown when the user data directory is already in use by another Chromium engine instance. | DotNetBrowser.Engine.md:2248-2317 |
 
 ### Interfaces
 
 | Type | Summary | File and lines |
 |---|---|---|
-| `IEngine` | Provides access to the Chromium engine functionality. | DotNetBrowser.Engine.md:2303-2480 |
-| `ITaskManager` | Allows working with the Chromium Task Manager window. | DotNetBrowser.Engine.md:2482-2557 |
-| `IWidevine` | The Widevine DRM (Digital Rights Management) component. | DotNetBrowser.Engine.md:2559-2706 |
+| `IEngine` | Provides access to the Chromium engine functionality. | DotNetBrowser.Engine.md:2319-2496 |
+| `ITaskManager` | Allows working with the Chromium Task Manager window. | DotNetBrowser.Engine.md:2498-2573 |
+| `IWidevine` | The Widevine DRM (Digital Rights Management) component. | DotNetBrowser.Engine.md:2575-2722 |
 
 ### Enums
 
 | Type | Summary | File and lines |
 |---|---|---|
-| `BinariesVerificationLevel` | The level of the Chromium binaries verification. | DotNetBrowser.Engine.md:2708-2743 |
-| `ProprietaryFeatures` | The list of supported proprietary features. | DotNetBrowser.Engine.md:2745-2797 |
-| `RenderingMode` | The supported rendering modes. | DotNetBrowser.Engine.md:2799-2820 |
-| `Theme` | The Chromium theme, which affects the appearanceof web pages and their contents, as well as Chromium dialogs, such as Print Preview and DevTools. | DotNetBrowser.Engine.md:2822-2850 |
-| `WidevineActivationStatus` | Represents the result of attempting to activate the Widevine component. | DotNetBrowser.Engine.md:2852-2890 |
+| `BinariesVerificationLevel` | The level of the Chromium binaries verification. | DotNetBrowser.Engine.md:2724-2759 |
+| `ProprietaryFeatures` | The list of supported proprietary features. | DotNetBrowser.Engine.md:2761-2813 |
+| `RenderingMode` | The supported rendering modes. | DotNetBrowser.Engine.md:2815-2836 |
+| `Theme` | The Chromium theme, which affects the appearanceof web pages and their contents, as well as Chromium dialogs, such as Print Preview and DevTools. | DotNetBrowser.Engine.md:2838-2866 |
+| `WidevineActivationStatus` | Represents the result of attempting to activate the Widevine component. | DotNetBrowser.Engine.md:2868-2906 |
 
 ## DotNetBrowser.Engine.Events
 
